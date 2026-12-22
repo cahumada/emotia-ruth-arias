@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { CookiePreferencesButton } from "@/features/analytics/CookiePreferencesButton";
 import { externalLinks } from "@/lib/external-links";
@@ -10,6 +11,7 @@ import {
   scoreAnswers,
   type AnswerLetter,
 } from "@/features/test/score-test";
+import { testImages } from "@/features/test/test-images";
 import { testQuestions, testResults } from "@/features/test/test-content";
 
 type Phase = "intro" | "quiz" | "result";
@@ -78,146 +80,226 @@ export function TestExperience() {
 
   return (
     <>
-      <header className="top">
-        <div className="wrap top-inner">
-          <a className="brand" href={externalLinks.emotiaHome} aria-label={testChrome.brandLabel}>
-            <b>{testChrome.brand}</b>
-            <i aria-hidden="true" />
-            <span>{testChrome.person}</span>
+      <header>
+        <div className="wrap">
+          <a href={testChrome.siteHref} aria-label={testChrome.brandLabel}>
+            <Image
+              className="brand"
+              src={testImages.brand.src}
+              alt={testChrome.brandAlt}
+              width={testImages.brand.width}
+              height={testImages.brand.height}
+              sizes="184px"
+            />
+            <span className="brand-caption">{testChrome.brandCaption}</span>
           </a>
-          <small>{testChrome.note}</small>
+          <a className="back" href={testChrome.siteHref}>
+            {testChrome.back}
+          </a>
         </div>
       </header>
-      <section className="intro" id="inicio">
-        <div className="wrap">
-          <div className="eyebrow">{testChrome.eyebrow}</div>
-          <h1>{testChrome.title}</h1>
-          <p className="sub">{testChrome.lead}</p>
-          {testChrome.paragraphs.map((paragraph) => (
-            <p key={paragraph}>{paragraph}</p>
-          ))}
-          <button type="button" className="primary" id="start" onClick={() => showQuestion(0)}>
-            {testChrome.start} <span aria-hidden="true">→</span>
-          </button>
-        </div>
-      </section>
-      <main className="wrap">
-        <div className="shell">
-          <section
-            id="quiz"
-            className={phase === "quiz" ? "panel" : "panel hide"}
-            aria-label={testChrome.quizLabel}
-          >
-            <div className="status">
-              <span id="count">
-                PREGUNTA {current + 1} DE {testQuestions.length}
-              </span>
-              <span id="percent">{progress}%</span>
+      <main>
+        <section id="cover" className="screen" hidden={phase !== "intro"}>
+          <div className="hero">
+            <div className="wrap hero-grid">
+              <div>
+                <div className="eyebrow">{testChrome.coverEyebrow}</div>
+                <h1>{testChrome.title}</h1>
+                <p className="lead">{testChrome.lead}</p>
+                <button className="btn" id="start" type="button" onClick={() => showQuestion(0)}>
+                  {testChrome.start} <span aria-hidden="true">→</span>
+                </button>
+                <p className="meta">{testChrome.meta}</p>
+              </div>
+              <figure className="art">
+                <Image
+                  src={testImages.couple.src}
+                  alt={testChrome.heroAlt}
+                  width={testImages.couple.width}
+                  height={testImages.couple.height}
+                  loading="eager"
+                  fetchPriority="high"
+                  sizes="(max-width: 640px) 100vw, 560px"
+                />
+              </figure>
             </div>
-            <div
-              className="progress"
-              role="progressbar"
-              aria-label={testChrome.progressLabel}
-              aria-valuemin={0}
-              aria-valuemax={testQuestions.length}
-              aria-valuenow={current}
-              id="progress"
-            >
-              <div className="bar" id="bar" style={{ width: `${progress}%` }} />
-            </div>
-            <h2 id="qtitle" tabIndex={-1} ref={questionTitleRef}>
-              {question?.title}
-            </h2>
-            <fieldset className="choices" id="choices">
-              <legend className="hide">{testChrome.choiceLegend}</legend>
-              {question?.options.map((option, index) => {
-                const letter = answerLetters[index];
-
-                if (!letter) {
-                  return null;
-                }
-
-                return (
-                  <label className="choice" key={option}>
-                    <input
-                      type="radio"
-                      name="answer"
-                      value={letter}
-                      checked={selected[current] === letter}
-                      onChange={() => choose(letter)}
-                    />
-                    <span>{option}</span>
-                  </label>
-                );
-              })}
-            </fieldset>
-            <div className="nav">
-              <button
-                type="button"
-                className="secondary"
-                id="prev"
-                disabled={current === 0}
-                onClick={() => showQuestion(current - 1)}
-              >
-                {testChrome.previous}
-              </button>
-              <button
-                type="button"
-                className="primary"
-                id="next"
-                disabled={!selected[current]}
-                onClick={goNext}
-              >
-                {current === testQuestions.length - 1 ? testChrome.finish : testChrome.next}
-              </button>
-            </div>
-            <div className="fineprint">{testChrome.localNote}</div>
-          </section>
-          <section
-            id="result"
-            className={phase === "result" ? "panel result" : "panel result hide"}
-            aria-live="polite"
-          >
-            <div className="result-label">{testChrome.resultLabel}</div>
-            <h2 id="rtitle" tabIndex={-1} ref={resultTitleRef}>
-              {result?.title}
-            </h2>
-            <div id="rbody">
-              {result?.paras.map((paragraph) => (
+          </div>
+          <div className="wrap intro">
+            <p className="pull">{testChrome.pull}</p>
+            <div className="copy">
+              {testChrome.paragraphs.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
               ))}
             </div>
-            <div className="reflection">
-              <strong>{testChrome.reflectionLead}</strong>
-              <span id="rquestion">{result?.question}</span>
-            </div>
-            <div className="offer">
-              <div className="eyebrow">{testChrome.offerEyebrow}</div>
-              <h3>{testChrome.offerTitle}</h3>
-              {testChrome.offerParagraphs.map((paragraph) =>
-                paragraph.startsWith("En la clase") ? (
-                  <p key={paragraph}>
-                    En la clase <strong>La misma pelea, otra vez</strong>, te propongo mirar una
-                    discusión concreta desde otra perspectiva.
-                  </p>
-                ) : (
+          </div>
+        </section>
+        <section
+          id="quiz"
+          className="screen"
+          hidden={phase !== "quiz"}
+          aria-label={testChrome.quizLabel}
+        >
+          <div className="quiz-bg">
+            <div className="wrap quiz-grid">
+              <aside className="sidebar">
+                <div className="eyebrow">{testChrome.sidebarEyebrow}</div>
+                <h3>{testChrome.sidebarTitle}</h3>
+                <figure className="art">
+                  <Image
+                    src={testImages.couple.src}
+                    alt={testChrome.sidebarAlt}
+                    width={testImages.couple.width}
+                    height={testImages.couple.height}
+                    sizes="(max-width: 640px) 100vw, 240px"
+                  />
+                </figure>
+                {testChrome.sidebarParagraphs.map((paragraph) => (
                   <p key={paragraph}>{paragraph}</p>
-                ),
-              )}
-              <a
-                className="primary"
-                href={externalLinks.clase}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {testChrome.classCta} <span aria-hidden="true">↗</span>
-              </a>
+                ))}
+              </aside>
+              <div className="qpanel">
+                <div className="progress-label">
+                  <span id="counter">
+                    {testChrome.questionCounter(current + 1, testQuestions.length)}
+                  </span>
+                  <span id="pct">{testChrome.percent(progress)}</span>
+                </div>
+                <div
+                  className="steps"
+                  id="steps"
+                  role="progressbar"
+                  aria-label={testChrome.progressLabel}
+                  aria-valuemin={0}
+                  aria-valuemax={testQuestions.length}
+                  aria-valuenow={current}
+                >
+                  {testQuestions.map((item, index) => (
+                    <span
+                      key={item.title}
+                      className={
+                        index < current ? "completed" : index === current ? "current" : undefined
+                      }
+                    />
+                  ))}
+                </div>
+                <h2 id="qtitle" tabIndex={-1} ref={questionTitleRef}>
+                  {question?.title}
+                </h2>
+                <p className="instruction">{testChrome.instruction}</p>
+                <fieldset className="options" id="options" aria-labelledby="qtitle">
+                  {question?.options.map((option, index) => {
+                    const letter = answerLetters[index];
+
+                    if (!letter) {
+                      return null;
+                    }
+
+                    return (
+                      <label className="option" key={option}>
+                        <input
+                          type="radio"
+                          name="choice"
+                          value={letter}
+                          checked={selected[current] === letter}
+                          onChange={() => choose(letter)}
+                        />
+                        <span>{option}</span>
+                      </label>
+                    );
+                  })}
+                </fieldset>
+                <div className="quiz-actions">
+                  <button
+                    id="prev"
+                    type="button"
+                    className="btn secondary"
+                    disabled={current === 0}
+                    onClick={() => showQuestion(current - 1)}
+                  >
+                    {testChrome.previous}
+                  </button>
+                  <button
+                    id="next"
+                    type="button"
+                    className="btn"
+                    disabled={!selected[current]}
+                    onClick={goNext}
+                  >
+                    {current === testQuestions.length - 1
+                      ? testChrome.finish
+                      : testChrome.next}
+                  </button>
+                </div>
+                <p className="privacy">{testChrome.localNote}</p>
+              </div>
             </div>
-            <div className="endtools">
+          </div>
+        </section>
+        <section
+          id="result"
+          className="screen"
+          hidden={phase !== "result"}
+          aria-live="polite"
+        >
+          <div className="result-head">
+            <div className="wrap">
+              <div className="eyebrow">{testChrome.resultLabel}</div>
+              <h2 id="rtitle" tabIndex={-1} ref={resultTitleRef}>
+                {result?.title}
+              </h2>
+              <p>{result?.paras[0]}</p>
+            </div>
+          </div>
+          <div className="wrap">
+            <div className="result-grid">
+              <div className="result-body">
+                {result?.paras.slice(1).map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
+              </div>
+              <aside className="question-box">
+                <div className="eyebrow">{testChrome.reflectionLead}</div>
+                <h3 id="rquestion">{result?.question}</h3>
+              </aside>
+            </div>
+            <div className="deeper">
+              <div>
+                <div className="eyebrow">{testChrome.offerEyebrow}</div>
+                <h3>{testChrome.offerTitle}</h3>
+                {testChrome.offerParagraphs.map((paragraph) =>
+                  paragraph.startsWith("En la clase") ? (
+                    <p key={paragraph}>
+                      En la clase <strong>La misma pelea, otra vez</strong>, te propongo mirar una
+                      discusión concreta desde otra perspectiva.
+                    </p>
+                  ) : (
+                    <p key={paragraph}>{paragraph}</p>
+                  ),
+                )}
+              </div>
+              <div>
+                <Image
+                  src={testImages.couple.src}
+                  alt={testChrome.deeperAlt}
+                  width={testImages.couple.width}
+                  height={testImages.couple.height}
+                  sizes="(max-width: 640px) 100vw, 420px"
+                />
+                <a
+                  className="btn"
+                  href={externalLinks.clase}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {testChrome.classCta}
+                </a>
+              </div>
+            </div>
+            <div className="result-actions">
               <button
-                type="button"
-                className="secondary"
                 id="restart"
+                type="button"
+                className="btn secondary"
                 onClick={() => {
                   setSelected(testQuestions.map(() => null));
                   showQuestion(0);
@@ -225,24 +307,28 @@ export function TestExperience() {
               >
                 {testChrome.restart}
               </button>
-              <button type="button" className="secondary" id="copy" onClick={() => void copyResult()}>
+              <button
+                id="copy"
+                type="button"
+                className="btn secondary"
+                onClick={() => void copyResult()}
+              >
                 {testChrome.copy}
               </button>
             </div>
             <p className="fineprint" id="copymsg" role="status">
               {copyMessage}
             </p>
-          </section>
-          <aside className="note">
-            <strong>{testChrome.asideLead}</strong>
-            {testChrome.asideBody}
-          </aside>
+          </div>
+        </section>
+        <div className="wrap">
+          <div className="notice">
+            <strong>{testChrome.asideLead}</strong> {testChrome.asideBody}
+          </div>
         </div>
       </main>
-      <footer className="footer">
-        <div className="wrap">
-          {testChrome.footer} · <CookiePreferencesButton />
-        </div>
+      <footer>
+        {testChrome.footer} · <CookiePreferencesButton />
       </footer>
     </>
   );

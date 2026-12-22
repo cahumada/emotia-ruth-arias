@@ -158,10 +158,13 @@ Conteo real: 0.
   - Evidence: RED Playwright `smoke.spec.ts`: el orden de secciones no incluye `reflexiones` ni `proyectos`; GREEN: `smoke.spec.ts` 10 passed; Playwright completo (puerto 3100): 22 passed y 4 skipped, incluido `consent.spec.ts` («Preferencias de cookies» reabre el aviso en `/` y `/test`)
   - Evidence: `pnpm lint` sin errores; `pnpm typecheck` sin errores; `pnpm test` 60 en verde; `pnpm build` correcto
   - Evidence: el diálogo abre con «Recibir novedades» y se cierra con Escape y con «Cerrar ×», devolviendo el foco. Con un correo válido y sin `RESEND_*`, el diálogo muestra «No pudimos completar el envío…». Con un correo inválido, «Suscribirme» queda deshabilitado, igual que antes (`NewsletterForm` sin cambios)
-  - Evidence: capturas de la app y del mockup en 1280 y 375 px, sin desborde horizontal, con los estilos calculados iguales a los del mockup; se borran 6 imágenes viejas sin referencias
-- [ ] T4 (CA-06, CA-07, CA-08): Rediseño visual de `/test` sin cambiar la puntuación ni las devoluciones, con e2e del recorrido completo.
+  - Evidence: capturas de la app y del mockup en 1280 y 375 px, sin desborde horizontal, con los estilos calculados iguales a los del mockup; se borran 6 imágenes viejas sin referencias (commit f8d4a64)
+- [x] T4 (CA-06, CA-07, CA-08): Rediseño visual de `/test` sin cambiar la puntuación ni las devoluciones, con e2e del recorrido completo.
+  - Evidence: RED Playwright `e2e/test-flow.spec.ts`: no encuentra el enlace del logo «Ir al sitio de Ruth Arias»; GREEN: 5 passed (las cinco devoluciones A, B, C, D y M, «← Anterior» conserva la selección, teclado, copiado y fallo de copiado, «Volver a comenzar», enlaces a `/#test`, sin «Maqueta visual», 375 px sin desborde)
+  - Evidence: Playwright completo (puerto 3100): 27 passed, 4 skipped; `pnpm lint` sin errores; `pnpm typecheck` sin errores; `pnpm test` 60 en verde (`score-test.test.ts` sin cambios); `pnpm build` correcto
+  - Evidence: capturas de la app y del mockup de la portada, el cuestionario y la devolución en 1280 y 375 px, con los estilos calculados iguales; las preguntas de `test-content.ts` coinciden con las del mockup. «Volver a comenzar» mantiene el comportamiento actual (vuelve a la pregunta 1), no el de la maqueta
 - [ ] T5 (CA-01 a CA-09): Verificación completa de la rama y comparación visual en 1280 y 375 px de la home y de `/test` contra el mockup.
 
 ## Progreso
 
-Plan aprobado. T1, T2 y T3 terminadas. Próximo paso: T4.
+Plan aprobado. T1 a T4 terminadas. Próximo paso: T5.
