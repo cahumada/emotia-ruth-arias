@@ -167,8 +167,45 @@ Conteo real: 0.
   - Evidence: tarea de verificación, sin cambios de código (sin RED). Corrida propia en la sesión principal: `pnpm lint` sin errores (se borraron dos scripts descartables de `.dw-told-ai/tmp/` que lint incluía); `pnpm typecheck` sin errores; `pnpm test` 18 archivos y 60 pruebas en verde; `pnpm build` correcto
   - Evidence: Playwright completo (puerto 3100): 27 passed, 4 skipped. Los 4 skipped son esperados: necesitan `NEXT_PUBLIC_GA_ID`/`E2E_GA_ID`. Una corrida anterior inmediata reportó 23 passed sin mostrar fallos: puede haber inestabilidad, a observar en CI
   - Evidence: dw-implement: capturas de página completa de la app y del mockup (home, portada, cuestionario y devolución de `/test`, en 1280 y 375 px) con el orden, los textos y los colores iguales y desborde 0 en las 16 vistas; teclado (salto al contenido, menú, FAQ, «Leer reflexión», diálogo) correcto; CA-09 verificado (`es-AR`, título, descripción, `index, follow`; `/aula` y `/no-somos-islas` sin DM Sans); sin claves, imágenes ni enlaces muertos; README sin referencias viejas
-  - Evidence: observaciones fuera de alcance: README no lista `/no-somos-islas` (preexistente); `home.css` conserva las reglas `.closing` que trae el CSS del mockup
+  - Evidence: observaciones fuera de alcance: README no lista `/no-somos-islas` (preexistente); `home.css` conserva las reglas `.closing` que trae el CSS del mockup (commit fe938a6)
 
 ## Progreso
 
-Plan aprobado. T1 a T5 terminadas. Próximo paso: DW Review y cierre.
+Plan aprobado. T1 a T5 terminadas. DW Review contra `origin/master`: se corrigieron READ-01 (textos con énfasis escritos en componentes, commit 0c63ebe), RES-01/REL-01 (el diálogo de novedades se reabría con el envío anterior, commit 7e25c09) y RISK-01 (el e2e enviaba una suscripción real, commit b9b3422). Recibo `ready`, aceptado por el desarrollador. Cierre en `dw-ai/specs/sitio-ruth-arias.md`.
+
+## Closure
+
+<!-- Written by dw-told-ai close: run it again instead of editing this section. -->
+
+- Estado del cierre: `cerrado`
+- DW Review: `ready`, reconocida por cahumada85@gmail.com el 2026-12-22T23:32:57Z
+- Especificación viva: `dw-ai/specs/sitio-ruth-arias.md`
+- Copia archivada: `dw-ai/changes/archive/2026-12-22-rediseno-landing.md`
+
+- CA-01 ✔ — T1, T2, T3, T5
+- CA-02 ✔ — T2, T5
+- CA-03 ✔ — T2, T3, T5
+- CA-04 ✔ — T2, T3, T5
+- CA-05 ✔ — T3, T5
+- CA-06 ✔ — T3, T4, T5
+- CA-07 ✔ — T1, T4, T5
+- CA-08 ✔ — T4, T5
+- CA-09 ✔ — T2, T5
+
+La evidencia de cada tarea está en ## Tasks, una sola vez.
+
+<!-- dw-told-ai:usage:start -->
+## Consumption
+
+| Phase | Provider / model | Runs | Input | Output | Cache read | Cache write | Cost (US$) |
+|---|---|---:|---:|---:|---:|---:|---:|
+| `dw-implement` | `nan/deepseek-v4-flash:medium` | 11 | 1237518 | 325974 | 37912192 | 0 | 0.0000 |
+| `dw-review-resilience` | `nan/deepseek-v4-flash:medium` | 3 | 310906 | 54672 | 5333504 | 0 | 0.0000 |
+| `dw-review-risk` | `nan/deepseek-v4-flash:medium` | 4 | 371978 | 59063 | 5842688 | 0 | 0.0000 |
+| `dw-review-readability` | `nan/deepseek-v4-flash:medium` | 2 | 230992 | 42192 | 6644224 | 0 | 0.0000 |
+| `dw-review-reliability` | `nan/deepseek-v4-flash:medium` | 3 | 413160 | 102184 | 16437632 | 0 | 0.0000 |
+| `dw-review-refuter` | `nan/deepseek-v4-flash:medium` | 3 | 162284 | 10908 | 1007488 | 0 | 0.0000 |
+| **Total** | | 26 | 2726838 | 594993 | 73177728 | 0 | 0.0000 |
+
+Measured by dw-told-ai from each phase's own usage report. A phase that ran more than once counts every run. Cost is what the provider reported; with a subscription login it is an estimate, not a charge.
+<!-- dw-told-ai:usage:end -->
