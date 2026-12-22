@@ -14,6 +14,7 @@ const navLinks = [
 const anchors = [
   "inicio",
   "terapia",
+  "agenda",
   "enfoque",
   "test",
   "recursos",
@@ -82,6 +83,95 @@ test("home keeps the designer heading and anchors and is indexable", async ({ pa
     "https://ebook.emotia.ar/",
   );
   await expect(page.getByText("Enlace a confirmar")).toBeVisible();
+});
+
+test("therapy, approach and free test follow the mockup", async ({ page }) => {
+  await page.goto("/", { waitUntil: "domcontentloaded" });
+
+  const bookingLinks = page.getByRole("link", { name: "Ver disponibilidad", exact: true });
+  await expect(bookingLinks).toHaveCount(3);
+  for (const bookingLink of await bookingLinks.all()) {
+    await expect(bookingLink).toHaveAttribute("href", bookingUrl);
+    await expect(bookingLink).toHaveAttribute("target", "_blank");
+    await expect(bookingLink).toHaveAttribute("rel", "noopener noreferrer");
+  }
+
+  const therapy = page.locator("section.therapy#terapia");
+  await expect(therapy.getByText("Mi espacio de terapia")).toBeVisible();
+  await expect(therapy.getByRole("heading", { level: 2 })).toHaveText(
+    "Un espacio para vivir algo diferente.",
+  );
+  await expect(therapy.locator(".therapy-head > p")).toContainText(
+    "Quizás ya hayas hecho terapia y puedas reconocer qué se repite en tu historia",
+  );
+  await expect(therapy.locator(".therapy-lead")).toHaveText(
+    "En sesión, vamos a acercarnos a lo que te pasa, no solo a lo que pensás acerca de eso.",
+  );
+  await expect(therapy.locator("article.process-step h3")).toHaveText([
+    "Escuchar tu experiencia",
+    "Comprender cómo aprendiste a protegerte",
+    "Explorar nuevas formas de estar en vínculo",
+  ]);
+  await expect(
+    therapy.getByRole("img", { name: "Ruth Arias en su espacio de atención" }),
+  ).toBeVisible();
+  const session = therapy.locator("aside.session");
+  await expect(session.getByRole("heading", { level: 3 })).toHaveText("¿Cómo son las sesiones?");
+  await expect(session.locator("dl > div")).toHaveText([
+    "ModalidadOnline · Google Meet",
+    "EspacioIndividual · Adultos",
+    "Duración45–50 minutos",
+    "FrecuenciaSemanal o quincenal",
+  ]);
+  await expect(session.locator("p")).toContainText(
+    "La frecuencia se acuerda según las características del proceso.",
+  );
+  const agenda = page.locator("div.agenda-panel#agenda");
+  await expect(agenda.getByRole("heading", { level: 3 })).toHaveText(
+    "Si querés comenzar un espacio de terapia.",
+  );
+  await expect(agenda.locator("p")).toHaveText(
+    "Consultá los turnos disponibles y reservá directamente desde mi agenda online.",
+  );
+  await expect(agenda.getByRole("link", { name: "Ver disponibilidad" })).toHaveAttribute(
+    "href",
+    bookingUrl,
+  );
+
+  const approach = page.locator("section.approach#enfoque");
+  await expect(approach.getByText("Mi perspectiva clínica")).toBeVisible();
+  await expect(approach.getByRole("heading", { level: 2 })).toHaveText("Más allá de comprender.");
+  await expect(approach.locator(".approach-list article h3")).toHaveText([
+    "Apego adulto",
+    "Terapia Focalizada en las Emociones · EFIT",
+    "Neurociencia vincular y regulación",
+  ]);
+  await expect(approach.locator(".approach-note")).toContainText(
+    "Explorar cómo tu historia emocional se hace presente en tus vínculos",
+  );
+
+  const freeTest = page.locator("section.free-test#test");
+  await expect(freeTest.getByText("Recurso gratuito")).toBeVisible();
+  await expect(freeTest.getByRole("heading", { level: 2 })).toHaveText(
+    "¿Qué hacés cuando una discusión empieza a repetirse?",
+  );
+  await expect(freeTest.getByRole("link", { name: "Hacer el test gratuito" })).toHaveAttribute(
+    "href",
+    "/test",
+  );
+  await expect(freeTest.locator(".test-prompt strong")).toHaveText("6");
+  await expect(freeTest.locator(".test-prompt h3")).toHaveText(
+    "preguntas para empezar a observar tus respuestas.",
+  );
+  await expect(freeTest.locator(".test-prompt p")).toHaveText(
+    "Sin registro obligatorio · Devolución orientativa. No es una evaluación diagnóstica.",
+  );
+
+  const order = await page
+    .locator("main#inicio > section")
+    .evaluateAll((sections) => sections.map((section) => section.id || section.className));
+  expect(order.slice(0, 4)).toEqual(["hero", "terapia", "enfoque", "test"]);
+  await expect(page.locator("a[href*='test.html']")).toHaveCount(0);
 });
 
 test("mobile menu opens with the keyboard, closes on Escape and on choosing a link", async ({

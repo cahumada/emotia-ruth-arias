@@ -4,33 +4,11 @@ import { HomeButton } from "@/features/home/HomeButton";
 import { LinkedInIcon } from "@/features/home/icons";
 import { homeImages } from "@/features/home/home-images";
 import { homeIds } from "@/features/home/home-ids";
-import { homeAbout, homeChrome, homeFaq, homeResources, homeTestPromo } from "@/features/home/messages";
+import { homeAbout, homeChrome, homeFaq, homeResources } from "@/features/home/messages";
 
 export function HomeRest() {
   return (
     <>
-      <section className="section test-block" id={homeIds.test}>
-        <div className="container test-grid">
-          <div>
-            <p className="eyebrow">{homeTestPromo.eyebrow}</p>
-            <h2>{homeTestPromo.title}</h2>
-            {homeTestPromo.paragraphs.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
-            ))}
-            <div className="actions">
-              <HomeButton appearance="light" href="/test">
-                {homeTestPromo.cta}
-              </HomeButton>
-            </div>
-            <p className="small-muted">{homeTestPromo.note}</p>
-          </div>
-          <div className="test-side">
-            <span className="test-number">{homeTestPromo.number}</span>
-            <h3>{homeTestPromo.sideTitle}</h3>
-            <p>{homeTestPromo.sideNote}</p>
-          </div>
-        </div>
-      </section>
       <section className="section resources" id={homeIds.recursos}>
         <div className="container">
           <p className="eyebrow">{homeResources.eyebrow}</p>

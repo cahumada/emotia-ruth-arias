@@ -1,9 +1,10 @@
+import Link from "next/link";
 import { externalLinks } from "@/lib/external-links";
 import { DesignImage } from "@/features/home/DesignImage";
 import { HomeButton } from "@/features/home/HomeButton";
 import { homeImages } from "@/features/home/home-images";
 import { homeIds } from "@/features/home/home-ids";
-import { homeApproach, homeHero, homeTherapy } from "@/features/home/messages";
+import { homeApproach, homeHero, homeTestPromo, homeTherapy } from "@/features/home/messages";
 
 export function HomeIntro() {
   return (
@@ -48,55 +49,91 @@ export function HomeIntro() {
           </div>
         </div>
       </section>
-      <section className="section approach" id={homeIds.enfoque}>
-        <div className="container approach-grid">
-          <div>
-            <p className="eyebrow">{homeApproach.eyebrow}</p>
-            <h2>{homeApproach.title}</h2>
-            <p className="approach-lead">{homeApproach.lead}</p>
-            <p>{homeApproach.history}</p>
+      <section className="therapy" id={homeIds.terapia}>
+        <div className="wrap">
+          <div className="therapy-head">
+            <div>
+              <div className="eyebrow">{homeTherapy.eyebrow}</div>
+              <h2>{homeTherapy.title}</h2>
+            </div>
+            <p>{homeTherapy.intro}</p>
           </div>
-          <div className="approach-panel">
-            {homeApproach.paragraphs.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
-            ))}
+          <div className="therapy-grid">
+            <div className="therapy-process">
+              <p className="therapy-lead">{homeTherapy.lead}</p>
+              {homeTherapy.steps.map((step) => (
+                <article className="process-step" key={step.title}>
+                  <h3>{step.title}</h3>
+                  <p>{step.body}</p>
+                </article>
+              ))}
+            </div>
+            <div className="therapy-practical">
+              <figure className="therapy-photo">
+                <DesignImage
+                  alt={homeTherapy.imageAlt}
+                  height={homeImages.therapyRoom.height}
+                  src={homeImages.therapyRoom.src}
+                  width={homeImages.therapyRoom.width}
+                />
+              </figure>
+              <aside className="session">
+                <h3>{homeTherapy.sessionTitle}</h3>
+                <dl>
+                  {homeTherapy.sessionDetails.map((detail) => (
+                    <div key={detail.term}>
+                      <dt>{detail.term}</dt>
+                      <dd>{detail.detail}</dd>
+                    </div>
+                  ))}
+                </dl>
+                <p>{homeTherapy.sessionNote}</p>
+              </aside>
+            </div>
+          </div>
+          <div className="agenda-panel" id={homeIds.agenda}>
+            <div>
+              <h3>{homeTherapy.agendaTitle}</h3>
+              <p>{homeTherapy.agendaBody}</p>
+            </div>
+            <HomeButton href={externalLinks.booking} opensInNewTab>
+              {homeTherapy.book}
+            </HomeButton>
           </div>
         </div>
       </section>
-      <section className="section therapy" id={homeIds.terapia}>
-        <div className="container">
-          <div className="therapy-grid">
-            <div>
-              <p className="eyebrow">{homeTherapy.eyebrow}</p>
-              <h2>{homeTherapy.title}</h2>
-              {homeTherapy.paragraphs.map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
-              ))}
-              <h3>{homeTherapy.howTitle}</h3>
-              {homeTherapy.howParagraphs.map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
-              ))}
-              <p className="clinical-note">
-                <strong>{homeTherapy.noteLead}</strong>
-                {homeTherapy.noteBody}
-              </p>
-              <div className="actions">
-                <HomeButton href={externalLinks.booking} opensInNewTab>
-                  {homeTherapy.book}
-                </HomeButton>
-                <a className="subtle-link" href={`#${homeIds.preguntas}`}>
-                  {homeTherapy.frame}
-                </a>
-              </div>
-            </div>
-            <figure className="therapy-image">
-              <DesignImage
-                alt={homeTherapy.imageAlt}
-                height={homeImages.therapy.height}
-                src={homeImages.therapy.src}
-                width={homeImages.therapy.width}
-              />
-            </figure>
+      <section className="approach" id={homeIds.enfoque}>
+        <div className="wrap approach-grid">
+          <div className="approach-intro">
+            <div className="eyebrow">{homeApproach.eyebrow}</div>
+            <h2>{homeApproach.title}</h2>
+            <p>{homeApproach.intro}</p>
+          </div>
+          <div className="approach-list">
+            {homeApproach.pillars.map((pillar) => (
+              <article key={pillar.title}>
+                <h3>{pillar.title}</h3>
+                <p>{pillar.body}</p>
+              </article>
+            ))}
+          </div>
+          <div className="approach-note">{homeApproach.note}</div>
+        </div>
+      </section>
+      <section className="free-test" id={homeIds.test}>
+        <div className="wrap test-grid">
+          <div>
+            <div className="eyebrow">{homeTestPromo.eyebrow}</div>
+            <h2>{homeTestPromo.title}</h2>
+            <p>{homeTestPromo.body}</p>
+            <Link className="btn" href="/test">
+              {homeTestPromo.cta}
+            </Link>
+          </div>
+          <div className="test-prompt">
+            <strong>{homeTestPromo.number}</strong>
+            <h3>{homeTestPromo.prompt}</h3>
+            <p>{homeTestPromo.note}</p>
           </div>
         </div>
       </section>

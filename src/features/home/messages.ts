@@ -47,52 +47,71 @@ export const homeHero = {
 } as const;
 
 export const homeApproach = {
-  eyebrow: "Mi enfoque",
-  title: "Mi manera de trabajar",
-  lead: "Un espacio para explorar lo que sentís, no solamente para hablar sobre ello.",
-  history:
-    "A lo largo de nuestra historia vamos desarrollando maneras de responder emocionalmente, buscar cercanía, tomar distancia o protegernos frente a situaciones difíciles.",
-  paragraphs: [
-    "Desde el apego adulto y la Terapia Individual Focalizada en las Emociones (EFIT), el trabajo terapéutico no se limita a identificar esas respuestas o comprender de dónde vienen.",
-    "También implica acercarnos a lo que sucede emocionalmente en el presente, explorar esa experiencia dentro del proceso terapéutico y trabajar con aquello que necesita ser elaborado.",
-    "No se trata de encasillar lo que te pasa en un estilo de apego, sino de acompañarte en un proceso que tenga sentido para vos y para lo que estás viviendo.",
+  eyebrow: "Mi perspectiva clínica",
+  title: "Más allá de comprender.",
+  intro:
+    "El trabajo terapéutico no se limita a identificar patrones o comprender su origen. También implica explorar lo que sucede emocionalmente en el presente, en un espacio que permita acercarnos a esas experiencias de otra manera.",
+  pillars: [
+    {
+      title: "Apego adulto",
+      body: "Una mirada que permite comprender cómo nuestras experiencias relacionales participan en la forma de buscar seguridad, cercanía y protección.",
+    },
+    {
+      title: "Terapia Focalizada en las Emociones · EFIT",
+      body: "Una perspectiva experiencial que pone en el centro la emoción, la relación terapéutica y las necesidades que se hacen presentes en el proceso individual.",
+    },
+    {
+      title: "Neurociencia vincular y regulación",
+      body: "Una aproximación que integra la experiencia corporal, emocional y relacional para explorar cómo respondemos ante situaciones que nos movilizan.",
+    },
   ],
+  note: "Explorar cómo tu historia emocional se hace presente en tus vínculos nos permite comprender lo que sentís y abrir nuevas posibilidades en tu manera de relacionarte.",
 } as const;
 
 export const homeTherapy = {
-  eyebrow: "Psicoterapia individual · 100% online",
-  title: "Un espacio para trabajar en lo que hoy te pasa.",
-  paragraphs: [
-    "Acompaño a personas adultas en procesos de psicoterapia individual desde una perspectiva emocional y vincular.",
-    "En este espacio podemos explorar dificultades emocionales, experiencias que se repiten en las relaciones, necesidades que cuesta reconocer o expresar y situaciones vinculadas con la pareja, la familia, las amistades y otros vínculos significativos.",
-    "La manera en que nos relacionamos tiene un lugar importante en el proceso terapéutico, porque nuestros vínculos forman parte de nuestra experiencia emocional.",
+  eyebrow: "Mi espacio de terapia",
+  title: "Un espacio para vivir algo diferente.",
+  intro:
+    "Quizás ya hayas hecho terapia y puedas reconocer qué se repite en tu historia, pero aun así te resulte difícil responder de otra manera. Podemos trabajar desde ahí, sin exigirte que tengas todo resuelto.",
+  lead: "En sesión, vamos a acercarnos a lo que te pasa, no solo a lo que pensás acerca de eso.",
+  steps: [
+    {
+      title: "Escuchar tu experiencia",
+      body: "Vamos a construir una relación terapéutica en la que puedas explorar lo que sentís, incluso aquello que te cuesta poner en palabras, a tu propio ritmo.",
+    },
+    {
+      title: "Comprender cómo aprendiste a protegerte",
+      body: "En lugar de juzgar tus reacciones, vamos a mirar qué intentan cuidar, qué necesidades quedan sin lugar y cómo tu historia sigue presente en tus vínculos.",
+    },
+    {
+      title: "Explorar nuevas formas de estar en vínculo",
+      body: "La terapia también es un espacio para ensayar otras maneras de relacionarte con tus emociones y necesidades, con vos y con los demás.",
+    },
   ],
-  howTitle: "¿Cómo es el espacio?",
-  howParagraphs: [
-    "La psicoterapia es un proceso individual en el que trabajamos sobre tu experiencia, tu historia y aquello que hoy necesitás comprender o elaborar.",
-    "Mi enfoque integra el apego adulto y la Terapia Individual Focalizada en las Emociones (EFIT).",
+  imageAlt: "Ruth Arias en su espacio de atención",
+  sessionTitle: "¿Cómo son las sesiones?",
+  sessionDetails: [
+    { term: "Modalidad", detail: "Online · Google Meet" },
+    { term: "Espacio", detail: "Individual · Adultos" },
+    { term: "Duración", detail: "45–50 minutos" },
+    { term: "Frecuencia", detail: "Semanal o quincenal" },
   ],
-  noteLead: "Importante:",
-  noteBody:
-    " no realizo terapia de pareja. Podemos trabajar sobre tus experiencias de pareja y otros vínculos, pero el espacio terapéutico es individual.",
-  book: "Ver agenda y reservar",
-  frame: "Conocer el encuadre",
-  imageAlt: "Ruth Arias sosteniendo una tablet en su consultorio",
+  sessionNote:
+    "La frecuencia se acuerda según las características del proceso. No realizo terapia de pareja, aunque podemos trabajar sobre tus experiencias vinculares.",
+  agendaTitle: "Si querés comenzar un espacio de terapia.",
+  agendaBody:
+    "Consultá los turnos disponibles y reservá directamente desde mi agenda online.",
+  book: "Ver disponibilidad",
 } as const;
 
 export const homeTestPromo = {
   eyebrow: "Recurso gratuito",
   title: "¿Qué hacés cuando una discusión empieza a repetirse?",
-  paragraphs: [
-    "Cuando una conversación se vuelve difícil, algunas personas insisten en buscar una respuesta. Otras se alejan, guardan silencio o necesitan espacio.",
-    "Muchas veces estas reacciones aparecen antes de que podamos comprender qué estamos sintiendo o necesitando.",
-    "Te invito a responder seis preguntas para empezar a observar cómo reaccionás cuando un vínculo importante se vuelve difícil.",
-  ],
+  body: "Cuando una conversación se vuelve difícil, algunas personas insisten en buscar una respuesta. Otras se alejan, guardan silencio o necesitan espacio. Este ejercicio puede ayudarte a observar tus propias respuestas.",
   cta: "Hacer el test gratuito",
-  note: "Es un ejercicio gratuito de autorreflexión, no una evaluación diagnóstica. Podés acceder a tu devolución sin dejar tu email.",
-  number: "06",
-  sideTitle: "Seis preguntas para empezar a observar tus respuestas.",
-  sideNote: "Sin registro obligatorio · Devolución orientativa",
+  number: "6",
+  prompt: "preguntas para empezar a observar tus respuestas.",
+  note: "Sin registro obligatorio · Devolución orientativa. No es una evaluación diagnóstica.",
 } as const;
 
 export const homeResources = {
