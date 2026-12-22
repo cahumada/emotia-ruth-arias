@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { NewsletterForm } from "./NewsletterForm";
 import { newsletterMessages } from "./messages";
 
@@ -11,10 +11,12 @@ type NewsletterDialogProps = {
 export function NewsletterDialog({ triggerLabel }: NewsletterDialogProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
+  const [openCount, setOpenCount] = useState(0);
 
   function openDialog() {
     const dialog = dialogRef.current;
     if (dialog && !dialog.open) {
+      setOpenCount((count) => count + 1);
       dialog.showModal();
     }
   }
@@ -48,7 +50,7 @@ export function NewsletterDialog({ triggerLabel }: NewsletterDialogProps) {
           </button>
         </div>
         <p className="news-dialog-intro">{newsletterMessages.intro}</p>
-        <NewsletterForm />
+        <NewsletterForm key={openCount} />
       </dialog>
     </>
   );

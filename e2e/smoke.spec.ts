@@ -502,3 +502,31 @@ test("newsletter explains a missing consent next to the checkbox", async ({ page
   expect(placement?.height ?? 0).toBeGreaterThan(20);
   expect(placement?.background).toBe("rgb(255, 255, 255)");
 });
+
+test("newsletter dialog reopens with an empty form after a failed submission", async ({
+  page,
+}) => {
+  await page.goto("/", { waitUntil: "domcontentloaded" });
+  await dismissCookieNotice(page);
+  const dialog = await openNewsletterDialog(page);
+  await dialog.getByLabel("Tu correo electrónico").fill("persona@correo.com");
+  await dialog
+    .getByRole("checkbox", { name: /Quiero recibir novedades de Emotia por email/ })
+    .check();
+  await dialog.getByRole("button", { name: "Suscribirme" }).click();
+  await expect(dialog.getByRole("status")).toHaveText(
+    "No pudimos completar el envío. Tu correo no se guardó. Probá de nuevo en unos minutos.",
+  );
+
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toBeHidden();
+
+  const reopenedDialog = await openNewsletterDialog(page);
+  await expect(reopenedDialog.getByRole("status")).toHaveText("");
+  await expect(reopenedDialog.getByLabel("Tu correo electrónico")).toHaveValue("");
+  await expect(
+    reopenedDialog.getByRole("checkbox", {
+      name: /Quiero recibir novedades de Emotia por email/,
+    }),
+  ).not.toBeChecked();
+});
