@@ -1,104 +1,139 @@
+import Link from "next/link";
 import { externalLinks } from "@/lib/external-links";
 import { DesignImage } from "@/features/home/DesignImage";
 import { HomeButton } from "@/features/home/HomeButton";
 import { homeImages } from "@/features/home/home-images";
 import { homeIds } from "@/features/home/home-ids";
-import { homeApproach, homeHero, homeSituations, homeTherapy } from "@/features/home/messages";
+import { homeApproach, homeHero, homeTestPromo, homeTherapy } from "@/features/home/messages";
 
 export function HomeIntro() {
   return (
     <>
-      <section className="hero" id={homeIds.inicio}>
-        <div className="container hero-grid">
-          <div className="hero-copy">
-            <p className="eyebrow">{homeHero.eyebrow}</p>
-            <h1>{homeHero.title}</h1>
-            <p className="lead">{homeHero.lead}</p>
-            <p>{homeHero.intro}</p>
-            <p>{homeHero.method}</p>
-            <div className="actions">
-              <HomeButton href={`#${homeIds.terapia}`}>{homeHero.therapyCta}</HomeButton>
-              <HomeButton appearance="outline" href="/test">
-                {homeHero.testCta}
-              </HomeButton>
-            </div>
-          </div>
-          <figure className="hero-image">
-            <DesignImage
-              alt={homeHero.heroAlt}
-              height={homeImages.hero.height}
-              priority
-              src={homeImages.hero.src}
-              width={homeImages.hero.width}
-            />
-          </figure>
-        </div>
-      </section>
-      <section className="section situations" id={homeIds.situaciones}>
-        <div className="container">
-          <p className="eyebrow">{homeSituations.eyebrow}</p>
-          <h2>{homeSituations.title}</h2>
-          <p className="section-intro">{homeSituations.intro}</p>
-          <div className="situation-grid">
-            {homeSituations.items.map((item) => (
-              <p key={item}>{item}</p>
-            ))}
-          </div>
-          <div className="quiet-note">
-            <strong>{homeSituations.noteTitle}</strong>
-            <p>{homeSituations.noteBody}</p>
-          </div>
-        </div>
-      </section>
-      <section className="section approach" id={homeIds.enfoque}>
-        <div className="container approach-grid">
-          <div>
-            <p className="eyebrow">{homeApproach.eyebrow}</p>
-            <h2>{homeApproach.title}</h2>
-            <p className="approach-lead">{homeApproach.lead}</p>
-            <p>{homeApproach.history}</p>
-          </div>
-          <div className="approach-panel">
-            {homeApproach.paragraphs.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
-            ))}
-          </div>
-        </div>
-      </section>
-      <section className="section therapy" id={homeIds.terapia}>
-        <div className="container">
-          <div className="therapy-grid">
-            <div>
-              <p className="eyebrow">{homeTherapy.eyebrow}</p>
-              <h2>{homeTherapy.title}</h2>
-              {homeTherapy.paragraphs.map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
-              ))}
-              <h3>{homeTherapy.howTitle}</h3>
-              {homeTherapy.howParagraphs.map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
-              ))}
-              <p className="clinical-note">
-                <strong>{homeTherapy.noteLead}</strong>
-                {homeTherapy.noteBody}
-              </p>
-              <div className="actions">
+      <section className="hero">
+        <div className="wrap">
+          <div className="hero-grid">
+            <div className="hero-copy">
+              <div className="eyebrow">{homeHero.eyebrow}</div>
+              <h1>
+                <span>{homeHero.titleLead}</span> <em>{homeHero.titleEmphasis}</em>
+              </h1>
+              <p className="position">{homeHero.position}</p>
+              <p>{homeHero.body}</p>
+              <div className="hero-actions">
                 <HomeButton href={externalLinks.booking} opensInNewTab>
-                  {homeTherapy.book}
+                  {homeHero.book}
                 </HomeButton>
-                <a className="subtle-link" href={`#${homeIds.preguntas}`}>
-                  {homeTherapy.frame}
+                <a className="textlink" href={`#${homeIds.terapia}`}>
+                  {homeHero.therapyLink}
                 </a>
               </div>
+              <p className="hero-meta">{homeHero.meta}</p>
             </div>
-            <figure className="therapy-image">
+            <figure className="hero-photo">
               <DesignImage
-                alt={homeTherapy.imageAlt}
-                height={homeImages.therapy.height}
-                src={homeImages.therapy.src}
-                width={homeImages.therapy.width}
+                alt={homeHero.heroAlt}
+                height={homeImages.heroPortrait.height}
+                priority
+                src={homeImages.heroPortrait.src}
+                width={homeImages.heroPortrait.width}
               />
             </figure>
+          </div>
+          <div className="credential-band">
+            {homeHero.credentials.map((credential) => (
+              <div className="credential" key={credential.value}>
+                <strong>{credential.value}</strong>
+                <span>{credential.label}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+      <section className="therapy" id={homeIds.terapia}>
+        <div className="wrap">
+          <div className="therapy-head">
+            <div>
+              <div className="eyebrow">{homeTherapy.eyebrow}</div>
+              <h2>{homeTherapy.title}</h2>
+            </div>
+            <p>{homeTherapy.intro}</p>
+          </div>
+          <div className="therapy-grid">
+            <div className="therapy-process">
+              <p className="therapy-lead">{homeTherapy.lead}</p>
+              {homeTherapy.steps.map((step) => (
+                <article className="process-step" key={step.title}>
+                  <h3>{step.title}</h3>
+                  <p>{step.body}</p>
+                </article>
+              ))}
+            </div>
+            <div className="therapy-practical">
+              <figure className="therapy-photo">
+                <DesignImage
+                  alt={homeTherapy.imageAlt}
+                  height={homeImages.therapyRoom.height}
+                  src={homeImages.therapyRoom.src}
+                  width={homeImages.therapyRoom.width}
+                />
+              </figure>
+              <aside className="session">
+                <h3>{homeTherapy.sessionTitle}</h3>
+                <dl>
+                  {homeTherapy.sessionDetails.map((detail) => (
+                    <div key={detail.term}>
+                      <dt>{detail.term}</dt>
+                      <dd>{detail.detail}</dd>
+                    </div>
+                  ))}
+                </dl>
+                <p>{homeTherapy.sessionNote}</p>
+              </aside>
+            </div>
+          </div>
+          <div className="agenda-panel" id={homeIds.agenda}>
+            <div>
+              <h3>{homeTherapy.agendaTitle}</h3>
+              <p>{homeTherapy.agendaBody}</p>
+            </div>
+            <HomeButton href={externalLinks.booking} opensInNewTab>
+              {homeTherapy.book}
+            </HomeButton>
+          </div>
+        </div>
+      </section>
+      <section className="approach" id={homeIds.enfoque}>
+        <div className="wrap approach-grid">
+          <div className="approach-intro">
+            <div className="eyebrow">{homeApproach.eyebrow}</div>
+            <h2>{homeApproach.title}</h2>
+            <p>{homeApproach.intro}</p>
+          </div>
+          <div className="approach-list">
+            {homeApproach.pillars.map((pillar) => (
+              <article key={pillar.title}>
+                <h3>{pillar.title}</h3>
+                <p>{pillar.body}</p>
+              </article>
+            ))}
+          </div>
+          <div className="approach-note">{homeApproach.note}</div>
+        </div>
+      </section>
+      <section className="free-test" id={homeIds.test}>
+        <div className="wrap test-grid">
+          <div>
+            <div className="eyebrow">{homeTestPromo.eyebrow}</div>
+            <h2>{homeTestPromo.title}</h2>
+            <p>{homeTestPromo.body}</p>
+            <Link className="btn" href="/test">
+              {homeTestPromo.cta}
+            </Link>
+          </div>
+          <div className="test-prompt">
+            <strong>{homeTestPromo.number}</strong>
+            <h3>{homeTestPromo.prompt}</h3>
+            <p>{homeTestPromo.note}</p>
           </div>
         </div>
       </section>

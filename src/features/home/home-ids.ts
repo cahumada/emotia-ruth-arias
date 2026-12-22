@@ -1,13 +1,12 @@
 export const homeIds = {
-  main: "main",
   inicio: "inicio",
-  situaciones: "situaciones",
-  enfoque: "enfoque",
   terapia: "terapia",
+  agenda: "agenda",
+  enfoque: "enfoque",
   test: "test",
+  reflexiones: "reflexiones",
   recursos: "recursos",
   sobreMi: "sobre-mi",
+  proyectos: "proyectos",
   preguntas: "preguntas",
-  novedades: "novedades",
-  closingHeading: "closing-heading",
 } as const;

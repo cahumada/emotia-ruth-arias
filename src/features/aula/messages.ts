@@ -11,8 +11,11 @@ export const aulaChrome = {
   hero: "Una experiencia para mirar con más claridad el ciclo que se repite. Mirá el video, detenete en las pausas y elegí cómo registrar lo que aparece.",
   playerTitle: "Reproductor privado de la clase",
   playerNote: "Acá irá el video original · No disponible en esta demo",
-  videoText:
-    "Las tres pausas reflexivas ya están integradas en tu video. Cuando llegue cada una, podés escribir en Mis notas o trabajar en el cuadernillo descargable.",
+  videoText: {
+    lead: "Las tres pausas reflexivas ya están integradas en tu video. Cuando llegue cada una, podés escribir en ",
+    highlight: "Mis notas",
+    rest: " o trabajar en el cuadernillo descargable.",
+  },
   timelineTitle: "Tu recorrido durante la clase",
   classLabel: "Clase grabada",
   materialsLabel: "Materiales y notas",
