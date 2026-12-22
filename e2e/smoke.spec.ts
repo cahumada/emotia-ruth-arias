@@ -1,16 +1,25 @@
 import { expect, test } from "@playwright/test";
 
+const bookingUrl = "https://app.emotia.ar/org/emotia/bookings/TRqG-Obv-lmYP6PP";
+
+const navLinks = [
+  { name: "Sobre mí", href: "#sobre-mi" },
+  { name: "Psicoterapia", href: "#terapia" },
+  { name: "Mi enfoque", href: "#enfoque" },
+  { name: "Test gratuito", href: "#test" },
+  { name: "Reflexiones", href: "#reflexiones" },
+  { name: "Publicaciones", href: "#recursos" },
+] as const;
+
 const anchors = [
   "inicio",
-  "enfoque",
   "terapia",
+  "enfoque",
   "test",
   "recursos",
   "sobre-mi",
-  "situaciones",
   "preguntas",
   "novedades",
-  "main",
 ];
 
 test("home keeps the designer heading and anchors and is indexable", async ({ page }) => {
@@ -18,29 +27,98 @@ test("home keeps the designer heading and anchors and is indexable", async ({ pa
 
   expect(response?.status()).toBe(200);
   await expect(page.locator("html")).toHaveAttribute("lang", "es-AR");
+  await expect(page).toHaveTitle("Ruth Arias | Psicóloga clínica");
+  await expect(page.locator('meta[name="description"]')).toHaveAttribute(
+    "content",
+    "Ruth Arias, psicóloga clínica. Psicoterapia individual online desde una perspectiva emocional y vincular.",
+  );
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /index,\s*follow/);
   await expect(page.getByText("Demo para revisión")).toHaveCount(0);
-  await expect(page.getByRole("heading", { level: 1 })).toContainText(
-    "¿Sentís que hay algo en tus relaciones",
-  );
-  const heroGap = await page.locator(".hero-copy .lead").evaluate((element) => {
-    const next = element.nextElementSibling;
-    if (!(next instanceof HTMLElement)) {
-      return 0;
-    }
-    return next.getBoundingClientRect().top - element.getBoundingClientRect().bottom;
-  });
-  expect(heroGap).toBeGreaterThanOrEqual(22);
+  const heading = page.getByRole("heading", { level: 1 });
+  await expect(heading).toContainText("A veces, entender lo que te pasa");
+  await expect(heading).toContainText("no alcanza para vivirlo de otra manera.");
 
   for (const anchor of anchors) {
     await expect(page.locator(`#${anchor}`)).toHaveCount(1);
   }
+  await expect(page.locator("#situaciones")).toHaveCount(0);
+  await expect(page.locator("#main")).toHaveCount(0);
+  await expect(page.locator("main#inicio")).toHaveCount(1);
+
+  await expect(page.getByRole("link", { name: "Saltar al contenido" })).toHaveAttribute(
+    "href",
+    "#inicio",
+  );
+
+  const nav = page.getByRole("navigation", { name: "Navegación principal" });
+  for (const link of navLinks) {
+    await expect(nav.getByRole("link", { name: link.name })).toHaveAttribute("href", link.href);
+  }
+  const navBooking = nav.getByRole("link", { name: "Ver disponibilidad" });
+  await expect(navBooking).toHaveAttribute("href", bookingUrl);
+  await expect(navBooking).toHaveAttribute("target", "_blank");
+  await expect(navBooking).toHaveAttribute("rel", "noopener noreferrer");
+
+  const hero = page.locator("section.hero");
+  await expect(hero.getByText("Ruth Arias · Psicóloga clínica · MN 53986")).toBeVisible();
+  await expect(hero.getByRole("link", { name: "Ver disponibilidad" })).toHaveAttribute(
+    "href",
+    bookingUrl,
+  );
+  await expect(hero.getByRole("link", { name: "Conocé mi espacio de terapia" })).toHaveAttribute(
+    "href",
+    "#terapia",
+  );
+  await expect(hero.getByText("Modalidad online · Personas adultas")).toBeVisible();
+  await expect(hero.locator(".credential")).toHaveText([
+    "15 añosde experiencia clínica",
+    "UBALicenciatura en Psicología",
+    "TFE · EFITApego adulto",
+  ]);
+  await expect(hero.getByRole("img", { name: "Retrato de Ruth Arias, psicóloga clínica" })).toBeVisible();
 
   await expect(page.getByRole("link", { name: "Conocer el ebook ↗" })).toHaveAttribute(
     "href",
     "https://ebook.emotia.ar/",
   );
   await expect(page.getByText("Enlace a confirmar")).toBeVisible();
+});
+
+test("mobile menu opens with the keyboard, closes on Escape and on choosing a link", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 375, height: 800 });
+  await page.goto("/", { waitUntil: "domcontentloaded" });
+
+  const nav = page.locator("#nav");
+  const openButton = page.getByRole("button", { name: "Menú ☰" });
+  await expect(openButton).toHaveAttribute("data-hydrated", "true");
+  await expect(openButton).toHaveAttribute("aria-expanded", "false");
+  await expect(openButton).toHaveAttribute("aria-controls", "nav");
+  await expect(nav).toBeHidden();
+
+  await openButton.focus();
+  await page.keyboard.press("Enter");
+  const closeButton = page.getByRole("button", { name: "Cerrar ×" });
+  await expect(closeButton).toHaveAttribute("aria-expanded", "true");
+  await expect(nav).toBeVisible();
+
+  await page.keyboard.press("Escape");
+  await expect(nav).toBeHidden();
+  await expect(page.getByRole("button", { name: "Menú ☰" })).toHaveAttribute(
+    "aria-expanded",
+    "false",
+  );
+  await expect(page.getByRole("button", { name: "Menú ☰" })).toBeFocused();
+
+  await page.keyboard.press("Enter");
+  await expect(nav).toBeVisible();
+  await nav.getByRole("link", { name: "Psicoterapia" }).click();
+  await expect(nav).toBeHidden();
+  await expect(page.getByRole("button", { name: "Menú ☰" })).toHaveAttribute(
+    "aria-expanded",
+    "false",
+  );
 });
 
 test("legacy html paths redirect to the app routes", async ({ page }) => {

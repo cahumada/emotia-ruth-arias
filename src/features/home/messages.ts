@@ -1,13 +1,13 @@
 export const homeChrome = {
   skip: "Saltar al contenido",
-  identityLabel: "Ir al inicio",
-  name: "Ruth Arias",
+  brandAlt: "Lic. Ruth Arias · Emotia",
   role: "Psicóloga clínica",
-  brand: "· Emotia®",
-  openMenu: "Abrir menú",
-  closeMenu: "Cerrar menú",
+  menuOpen: "Menú ☰",
+  menuClose: "Cerrar ×",
   navLabel: "Navegación principal",
-  book: "Reservar consulta",
+  book: "Ver disponibilidad",
+  name: "Ruth Arias",
+  brand: "· Emotia®",
   socialLabel: "Redes sociales de Ruth Arias",
   instagram: "Instagram",
   tiktok: "TikTok",
@@ -21,43 +21,29 @@ export const homeChrome = {
 } as const;
 
 export const homeNav = [
-  { id: "inicio", label: "Inicio" },
-  { id: "enfoque", label: "Mi enfoque" },
-  { id: "terapia", label: "Terapia individual" },
-  { id: "test", label: "Test gratuito" },
-  { id: "recursos", label: "Recursos" },
   { id: "sobre-mi", label: "Sobre mí" },
+  { id: "terapia", label: "Psicoterapia" },
+  { id: "enfoque", label: "Mi enfoque" },
+  { id: "test", label: "Test gratuito" },
+  { id: "reflexiones", label: "Reflexiones" },
+  { id: "recursos", label: "Publicaciones" },
 ] as const;
 
 export const homeHero = {
-  eyebrow: "Ruth Arias · Psicóloga clínica",
-  title:
-    "¿Sentís que hay algo en tus relaciones que se repite, aunque intentes hacer las cosas de otra manera?",
-  lead: "Quizás insistís cuando necesitás sentir cercanía, te alejás cuando algo te duele o preferís callar para evitar un conflicto. Y muchas veces terminás preguntándote por qué te pasa lo mismo.",
-  intro:
-    "Soy Ruth Arias, psicóloga clínica. Te acompaño a explorar qué hay detrás de esas respuestas, comprender lo que sentís y reconocer cómo tus experiencias influyen en tu manera de relacionarte, a través de un proceso de psicoterapia individual.",
-  method:
-    "Mi trabajo integra el apego adulto y la Terapia Individual Focalizada en las Emociones (EFIT).",
-  therapyCta: "Conocer mi espacio de terapia individual",
-  testCta: "Hacer el test gratuito",
-  heroAlt: "Retrato de Ruth Arias",
-} as const;
-
-export const homeSituations = {
-  eyebrow: "Reconocer lo que sucede",
-  title: "A veces sabemos que algo se repite, pero no entendemos por qué.",
-  intro: "Quizás te pasa que…",
-  items: [
-    "Querés decir lo que sentís, pero terminás callándote por miedo a cómo pueda reaccionar la otra persona.",
-    "Después de una discusión, necesitás hablar y te angustia que la otra persona actúe como si nada hubiera pasado.",
-    "Cuando algo te duele, preferís alejarte, aunque en el fondo también quisieras sentirte acompañada.",
-    "Intentás explicar lo que te pasa, pero la conversación termina en una discusión y sentís que no te entendieron.",
-    "Te encontrás pensando una y otra vez en lo que alguien dijo o hizo, tratando de entender qué significa.",
-    "A veces reaccionás con enojo, insistís o te cerrás, y después te preguntás por qué te afectó tanto.",
+  eyebrow: "Ruth Arias · Psicóloga clínica · MN 53986",
+  titleLead: "A veces, entender lo que te pasa",
+  titleEmphasis: "no alcanza para vivirlo de otra manera.",
+  position: "Psicoterapia individual desde una perspectiva emocional y vincular.",
+  body: "Te acompaño a explorar tu historia emocional, reconocer las respuestas que se repiten en tus vínculos y trabajar sobre aquello que hoy necesitás transformar.",
+  book: "Ver disponibilidad",
+  therapyLink: "Conocé mi espacio de terapia",
+  meta: "Modalidad online · Personas adultas",
+  credentials: [
+    { value: "15 años", label: "de experiencia clínica" },
+    { value: "UBA", label: "Licenciatura en Psicología" },
+    { value: "TFE · EFIT", label: "Apego adulto" },
   ],
-  noteTitle: "No todas estas experiencias tienen una única explicación.",
-  noteBody:
-    "Pero pueden ser una invitación a detenerte y explorar qué sucede emocionalmente en esos momentos.",
+  heroAlt: "Retrato de Ruth Arias, psicóloga clínica",
 } as const;
 
 export const homeApproach = {

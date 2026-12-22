@@ -149,7 +149,7 @@ Conteo real: 0.
   - Evidence: GREEN: 4 pruebas de Vitest en verde; Playwright (puerto 3100 con una configuración temporal, porque el 3000 está ocupado por otra app): 18 passed, 4 skipped
   - Evidence: `pnpm lint`: sin errores; `pnpm typecheck`: sin errores; `pnpm test`: 60 pruebas en verde; `pnpm build`: correcto
   - Evidence: quedan 8 imágenes únicas tras deduplicar por hash (la foto de terapia es la misma que la de sobre mí, y las tres imágenes de `/test` son la de la clase); `emotia-isotipo.png` queda en PNG porque no hay conversor disponible
-- [ ] T2 (CA-01, CA-02, CA-03, CA-04, CA-09): Encabezado y navegación nuevos, hero con credenciales, `#terapia` con `#agenda`, `#enfoque` y `#test`. Se quita `#situaciones`. Textos, metadatos, CSS y e2e de esa mitad.
+- [x] T2 (CA-01, CA-02, CA-03, CA-04, CA-09): Encabezado y navegación nuevos, hero con credenciales, `#terapia` con `#agenda`, `#enfoque` y `#test`. Se quita `#situaciones`. Textos, metadatos, CSS y e2e de esa mitad.
 - [ ] T3 (CA-01, CA-03, CA-04, CA-05, CA-06): `#reflexiones`, `#recursos`, `#sobre-mi`, `#proyectos`, `#preguntas` y el pie con el diálogo de novedades y «Preferencias de cookies». Se borra la sección de cierre. CSS y e2e de esa mitad.
 - [ ] T4 (CA-06, CA-07, CA-08): Rediseño visual de `/test` sin cambiar la puntuación ni las devoluciones, con e2e del recorrido completo.
 - [ ] T5 (CA-01 a CA-09): Verificación completa de la rama y comparación visual en 1280 y 375 px de la home y de `/test` contra el mockup.

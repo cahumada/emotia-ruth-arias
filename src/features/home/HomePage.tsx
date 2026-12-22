@@ -11,11 +11,11 @@ import { dmSans } from "@/lib/fonts";
 export function HomePage() {
   return (
     <div className={`home ${dmSans.variable}`}>
-      <a className="skip" href={`#${homeIds.main}`}>
+      <a className="skip" href={`#${homeIds.inicio}`}>
         {homeChrome.skip}
       </a>
       <SiteHeader />
-      <main id={homeIds.main}>
+      <main id={homeIds.inicio}>
         <HomeIntro />
         <HomeRest />
       </main>

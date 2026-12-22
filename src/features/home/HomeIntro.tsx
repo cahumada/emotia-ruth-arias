@@ -3,50 +3,48 @@ import { DesignImage } from "@/features/home/DesignImage";
 import { HomeButton } from "@/features/home/HomeButton";
 import { homeImages } from "@/features/home/home-images";
 import { homeIds } from "@/features/home/home-ids";
-import { homeApproach, homeHero, homeSituations, homeTherapy } from "@/features/home/messages";
+import { homeApproach, homeHero, homeTherapy } from "@/features/home/messages";
 
 export function HomeIntro() {
   return (
     <>
-      <section className="hero" id={homeIds.inicio}>
-        <div className="container hero-grid">
-          <div className="hero-copy">
-            <p className="eyebrow">{homeHero.eyebrow}</p>
-            <h1>{homeHero.title}</h1>
-            <p className="lead">{homeHero.lead}</p>
-            <p>{homeHero.intro}</p>
-            <p>{homeHero.method}</p>
-            <div className="actions">
-              <HomeButton href={`#${homeIds.terapia}`}>{homeHero.therapyCta}</HomeButton>
-              <HomeButton appearance="outline" href="/test">
-                {homeHero.testCta}
-              </HomeButton>
+      <section className="hero">
+        <div className="wrap">
+          <div className="hero-grid">
+            <div className="hero-copy">
+              <div className="eyebrow">{homeHero.eyebrow}</div>
+              <h1>
+                <span>{homeHero.titleLead}</span> <em>{homeHero.titleEmphasis}</em>
+              </h1>
+              <p className="position">{homeHero.position}</p>
+              <p>{homeHero.body}</p>
+              <div className="hero-actions">
+                <HomeButton href={externalLinks.booking} opensInNewTab>
+                  {homeHero.book}
+                </HomeButton>
+                <a className="textlink" href={`#${homeIds.terapia}`}>
+                  {homeHero.therapyLink}
+                </a>
+              </div>
+              <p className="hero-meta">{homeHero.meta}</p>
             </div>
+            <figure className="hero-photo">
+              <DesignImage
+                alt={homeHero.heroAlt}
+                height={homeImages.heroPortrait.height}
+                priority
+                src={homeImages.heroPortrait.src}
+                width={homeImages.heroPortrait.width}
+              />
+            </figure>
           </div>
-          <figure className="hero-image">
-            <DesignImage
-              alt={homeHero.heroAlt}
-              height={homeImages.hero.height}
-              priority
-              src={homeImages.hero.src}
-              width={homeImages.hero.width}
-            />
-          </figure>
-        </div>
-      </section>
-      <section className="section situations" id={homeIds.situaciones}>
-        <div className="container">
-          <p className="eyebrow">{homeSituations.eyebrow}</p>
-          <h2>{homeSituations.title}</h2>
-          <p className="section-intro">{homeSituations.intro}</p>
-          <div className="situation-grid">
-            {homeSituations.items.map((item) => (
-              <p key={item}>{item}</p>
+          <div className="credential-band">
+            {homeHero.credentials.map((credential) => (
+              <div className="credential" key={credential.value}>
+                <strong>{credential.value}</strong>
+                <span>{credential.label}</span>
+              </div>
             ))}
-          </div>
-          <div className="quiet-note">
-            <strong>{homeSituations.noteTitle}</strong>
-            <p>{homeSituations.noteBody}</p>
           </div>
         </div>
       </section>
