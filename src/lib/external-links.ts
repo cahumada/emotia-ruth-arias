@@ -1,6 +1,10 @@
 export const externalLinks = {
   booking: "https://app.emotia.ar/org/emotia/bookings/TRqG-Obv-lmYP6PP",
   ebook: "https://ebook.emotia.ar/",
+  ebookEntre: "https://ebook.emotia.ar/ebooks/entre-la-cercania-y-la-distancia",
+  guiaCuidar: "https://ebook.emotia.ar/ebooks/cuidar-lo-que-tambien-necesitaste",
+  hagoTerapia: "https://www.emotia.ar/hago-terapia",
+  emotiaApp: "https://app.emotia.ar/",
   clase: "https://www.emotia.ar/clase-la-misma-pelea",
   emotia: "https://www.emotia.ar/",
   emotiaHome: "https://www.emotia.ar",

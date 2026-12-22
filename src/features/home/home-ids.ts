@@ -9,6 +9,4 @@ export const homeIds = {
   sobreMi: "sobre-mi",
   proyectos: "proyectos",
   preguntas: "preguntas",
-  novedades: "novedades",
-  closingHeading: "closing-heading",
 } as const;

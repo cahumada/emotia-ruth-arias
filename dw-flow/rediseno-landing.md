@@ -152,11 +152,16 @@ Conteo real: 0.
 - [x] T2 (CA-01, CA-02, CA-03, CA-04, CA-09): Encabezado y navegación nuevos, hero con credenciales, `#terapia` con `#agenda`, `#enfoque` y `#test`. Se quita `#situaciones`. Textos, metadatos, CSS y e2e de esa mitad.
   - Evidence: primera parte (encabezado, navegación, hero con credenciales, `main#inicio`, metadatos y cascada completa del mockup en `home.css`). RED Playwright `smoke.spec.ts`: no encuentra «Menú ☰»; GREEN: 2 passed
   - Evidence: primera parte: `pnpm lint` sin errores; `pnpm typecheck` sin errores; `pnpm test` 60 en verde; `pnpm build` correcto; Playwright completo (puerto 3100): 19 passed, 4 skipped; sin desborde horizontal en 1280 y 375 px; h1 en DM Sans 700 y #512681 (commit 92bd571)
-  - Pendiente: segunda parte (`#terapia` con `#agenda`, `#enfoque` y `#test` del mockup)
-- [ ] T3 (CA-01, CA-03, CA-04, CA-05, CA-06): `#reflexiones`, `#recursos`, `#sobre-mi`, `#proyectos`, `#preguntas` y el pie con el diálogo de novedades y «Preferencias de cookies». Se borra la sección de cierre. CSS y e2e de esa mitad.
+  - Evidence: segunda parte (`#terapia` con `#agenda`, `#enfoque`, `#test` y el bloque de test viejo quitado). RED Playwright `smoke.spec.ts`: se esperaban 3 «Ver disponibilidad» y había 2; GREEN: Playwright completo, 20 passed y 4 skipped
+  - Evidence: segunda parte: `pnpm lint` sin errores; `pnpm typecheck` sin errores; `pnpm test` 60 en verde; `pnpm build` correcto; capturas de la app y del mockup en 1280 y 375 px, sin desborde horizontal y con los estilos calculados iguales a los del mockup (commit 252a02e)
+- [x] T3 (CA-01, CA-03, CA-04, CA-05, CA-06): `#reflexiones`, `#recursos`, `#sobre-mi`, `#proyectos`, `#preguntas` y el pie con el diálogo de novedades y «Preferencias de cookies». Se borra la sección de cierre. CSS y e2e de esa mitad.
+  - Evidence: RED Playwright `smoke.spec.ts`: el orden de secciones no incluye `reflexiones` ni `proyectos`; GREEN: `smoke.spec.ts` 10 passed; Playwright completo (puerto 3100): 22 passed y 4 skipped, incluido `consent.spec.ts` («Preferencias de cookies» reabre el aviso en `/` y `/test`)
+  - Evidence: `pnpm lint` sin errores; `pnpm typecheck` sin errores; `pnpm test` 60 en verde; `pnpm build` correcto
+  - Evidence: el diálogo abre con «Recibir novedades» y se cierra con Escape y con «Cerrar ×», devolviendo el foco. Con un correo válido y sin `RESEND_*`, el diálogo muestra «No pudimos completar el envío…». Con un correo inválido, «Suscribirme» queda deshabilitado, igual que antes (`NewsletterForm` sin cambios)
+  - Evidence: capturas de la app y del mockup en 1280 y 375 px, sin desborde horizontal, con los estilos calculados iguales a los del mockup; se borran 6 imágenes viejas sin referencias
 - [ ] T4 (CA-06, CA-07, CA-08): Rediseño visual de `/test` sin cambiar la puntuación ni las devoluciones, con e2e del recorrido completo.
 - [ ] T5 (CA-01 a CA-09): Verificación completa de la rama y comparación visual en 1280 y 375 px de la home y de `/test` contra el mockup.
 
 ## Progreso
 
-Plan aprobado. T1 terminada. Próximo paso: T2.
+Plan aprobado. T1, T2 y T3 terminadas. Próximo paso: T4.

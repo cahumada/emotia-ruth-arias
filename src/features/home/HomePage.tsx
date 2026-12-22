@@ -1,5 +1,4 @@
 import "./home.css";
-import { ClosingSection } from "@/features/home/ClosingSection";
 import { HomeIntro } from "@/features/home/HomeIntro";
 import { HomeRest } from "@/features/home/HomeRest";
 import { SiteFooter } from "@/features/home/SiteFooter";
@@ -19,7 +18,6 @@ export function HomePage() {
         <HomeIntro />
         <HomeRest />
       </main>
-      <ClosingSection />
       <SiteFooter />
     </div>
   );

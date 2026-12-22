@@ -17,11 +17,26 @@ const anchors = [
   "agenda",
   "enfoque",
   "test",
+  "reflexiones",
   "recursos",
   "sobre-mi",
+  "proyectos",
   "preguntas",
-  "novedades",
 ];
+
+async function dismissCookieNotice(page: import("@playwright/test").Page) {
+  const reject = page.getByRole("button", { name: "Rechazar" });
+  await expect(reject).toBeVisible();
+  await reject.click();
+}
+
+async function openNewsletterDialog(page: import("@playwright/test").Page) {
+  await expect(page.locator("#emotia-newsletter")).toHaveAttribute("data-hydrated", "true");
+  await page.getByRole("button", { name: "Recibir novedades" }).click();
+  const dialog = page.getByRole("dialog");
+  await expect(dialog).toBeVisible();
+  return dialog;
+}
 
 test("home keeps the designer heading and anchors and is indexable", async ({ page }) => {
   const response = await page.goto("/", { waitUntil: "domcontentloaded" });
@@ -77,12 +92,6 @@ test("home keeps the designer heading and anchors and is indexable", async ({ pa
     "TFE · EFITApego adulto",
   ]);
   await expect(hero.getByRole("img", { name: "Retrato de Ruth Arias, psicóloga clínica" })).toBeVisible();
-
-  await expect(page.getByRole("link", { name: "Conocer el ebook ↗" })).toHaveAttribute(
-    "href",
-    "https://ebook.emotia.ar/",
-  );
-  await expect(page.getByText("Enlace a confirmar")).toBeVisible();
 });
 
 test("therapy, approach and free test follow the mockup", async ({ page }) => {
@@ -174,6 +183,175 @@ test("therapy, approach and free test follow the mockup", async ({ page }) => {
   await expect(page.locator("a[href*='test.html']")).toHaveCount(0);
 });
 
+test("reflections, resources, about, projects, faq and footer follow the mockup", async ({
+  page,
+}) => {
+  await page.goto("/", { waitUntil: "domcontentloaded" });
+
+  const order = await page
+    .locator("main#inicio > section")
+    .evaluateAll((sections) => sections.map((section) => section.id || section.className));
+  expect(order).toEqual([
+    "hero",
+    "terapia",
+    "enfoque",
+    "test",
+    "reflexiones",
+    "recursos",
+    "sobre-mi",
+    "proyectos",
+    "preguntas",
+  ]);
+  await expect(page.locator("#novedades")).toHaveCount(0);
+
+  const reflections = page.locator("section.reflections#reflexiones");
+  await expect(reflections.getByText("Reflexiones")).toBeVisible();
+  await expect(reflections.getByRole("heading", { level: 2 })).toHaveText("Los vínculos, de cerca.");
+  await expect(
+    reflections.getByRole("img", {
+      name: "Una pareja sentada en silencio, mirando en direcciones opuestas",
+    }),
+  ).toBeVisible();
+  await expect(reflections.locator(".editorial-feature h3")).toHaveText("La misma pelea otra vez");
+  const classLink = reflections.getByRole("link", { name: "Conocer la clase" });
+  await expect(classLink).toHaveAttribute("href", "https://www.emotia.ar/clase-la-misma-pelea");
+  await expect(classLink).toHaveAttribute("target", "_blank");
+  await expect(classLink).toHaveAttribute("rel", "noopener noreferrer");
+  await expect(page.getByText("La clase es un recurso psicoeducativo")).toHaveCount(0);
+  const reflection = reflections.locator("article.editorial-article");
+  await expect(reflection.locator("h3")).toHaveText("Cuando entender no alcanza");
+  await expect(page.locator("#emotia-newsletter")).toHaveAttribute("data-hydrated", "true");
+  await reflection.getByText("Leer reflexión").click();
+  await expect(reflection.locator("details")).toHaveAttribute("open", "");
+  await expect(reflection.locator("details p")).toContainText(
+    "Más que exigirte reaccionar distinto, quizás sea necesario acercarte a lo que esa respuesta intenta proteger.",
+  );
+
+  const resources = page.locator("section.resources#recursos");
+  await expect(resources.getByRole("heading", { level: 2 })).toHaveText(
+    "Otras formas de acompañar.",
+  );
+  const editorialLink = resources.getByRole("link", { name: "Explorar Emotia Editorial" });
+  await expect(editorialLink).toHaveAttribute("href", "https://ebook.emotia.ar/");
+  await expect(editorialLink).toHaveAttribute("target", "_blank");
+  await expect(editorialLink).toHaveAttribute("rel", "noopener noreferrer");
+  await expect(resources.locator("article.resource-item h3")).toHaveText([
+    "Entre la cercanía y la distancia",
+    "Cuidar lo que también necesitaste",
+    "Hago Terapia",
+  ]);
+  const resourceLinks = [
+    { name: "Conocer el ebook", href: "https://ebook.emotia.ar/ebooks/entre-la-cercania-y-la-distancia" },
+    { name: "Conocer la guía", href: "https://ebook.emotia.ar/ebooks/cuidar-lo-que-tambien-necesitaste" },
+    { name: "Conocer el libro", href: "https://www.emotia.ar/hago-terapia" },
+  ];
+  for (const resourceLink of resourceLinks) {
+    const link = resources.getByRole("link", { name: resourceLink.name });
+    await expect(link).toHaveAttribute("href", resourceLink.href);
+    await expect(link).toHaveAttribute("target", "_blank");
+    await expect(link).toHaveAttribute("rel", "noopener noreferrer");
+  }
+
+  const about = page.locator("section.about#sobre-mi");
+  await expect(
+    about.getByRole("img", { name: "Ruth Arias en su espacio de trabajo con una tablet" }),
+  ).toBeVisible();
+  const aboutTitle = about.getByRole("heading", { level: 2 });
+  await expect(aboutTitle).toContainText("Soy Ruth Arias.");
+  await expect(aboutTitle).toContainText("Psicóloga clínica con perspectiva vincular.");
+  const credentials = about.getByLabel("Formación profesional");
+  await expect(credentials.locator("div")).toHaveText([
+    "Licenciatura en Psicología · UBA",
+    "Máster en Psicología Clínica y Salud Mental",
+    "Formación en Terapia Focalizada en la Emoción · EFIT",
+    "Diplomatura en Apego Adulto",
+    "Diplomatura en Teoría Polivagal",
+    "Formación en Sexología Clínica",
+  ]);
+  const linkedinLink = about.getByRole("link", { name: "Ver perfil profesional en LinkedIn" });
+  await expect(linkedinLink).toHaveAttribute("href", "https://www.linkedin.com/in/ruth-arias/");
+  await expect(linkedinLink).toHaveAttribute("target", "_blank");
+  await expect(linkedinLink).toHaveAttribute("rel", "noopener noreferrer");
+
+  const projects = page.locator("section.projects#proyectos");
+  await expect(projects.getByRole("heading", { level: 2 })).toHaveText(
+    "La psicología, más allá del consultorio.",
+  );
+  await expect(
+    projects.getByRole("img", { name: "Isotipo original de Emotia: globo de diálogo" }),
+  ).toBeVisible();
+  await expect(projects.locator("article h3")).toHaveText([
+    "Emotia App",
+    "La trama del encuadre",
+    "Hago Terapia digital",
+  ]);
+  const appLink = projects.getByRole("link", { name: "Conocer Emotia App" });
+  await expect(appLink).toHaveAttribute("href", "https://app.emotia.ar/");
+  await expect(appLink).toHaveAttribute("target", "_blank");
+  await expect(appLink).toHaveAttribute("rel", "noopener noreferrer");
+  await expect(projects.locator(".project-trama a")).toHaveCount(0);
+  await expect(projects.locator(".project-hago a")).toHaveCount(0);
+
+  const faq = page.locator("section.faq#preguntas");
+  await expect(faq.getByRole("heading", { level: 2 })).toHaveText("Preguntas frecuentes.");
+  await expect(faq.locator("details")).toHaveCount(6);
+  await expect(faq.locator("details summary")).toHaveText([
+    "¿Tengo que estar atravesando un problema de pareja para consultar?",
+    "¿Necesito saber exactamente qué me pasa?",
+    "¿Cómo es la primera sesión?",
+    "¿Realizás terapia de pareja?",
+    "¿Cómo puedo reservar una sesión?",
+    "¿Necesito hacer el test o adquirir algún recurso antes de empezar?",
+  ]);
+
+  const footer = page.locator("footer.footer");
+  await expect(footer.locator(".wordmark")).toHaveAttribute("href", "#inicio");
+  await expect(footer.getByRole("img", { name: "Lic. Ruth Arias · Emotia" })).toBeVisible();
+  await expect(footer.getByText("Psicóloga clínica · MN 53986")).toBeVisible();
+  const socialLinks = [
+    { name: "Instagram", href: "https://www.instagram.com/lic_rutharias/" },
+    { name: "LinkedIn", href: "https://www.linkedin.com/in/ruth-arias/" },
+    { name: "TikTok", href: "https://www.tiktok.com/@lic_rutharias" },
+    { name: "YouTube", href: "https://www.youtube.com/@ruthariaspsicologa" },
+  ];
+  for (const socialLink of socialLinks) {
+    const link = footer.getByRole("link", { name: socialLink.name, exact: true });
+    await expect(link).toHaveAttribute("href", socialLink.href);
+    await expect(link).toHaveAttribute("target", "_blank");
+    await expect(link).toHaveAttribute("rel", "noopener noreferrer");
+  }
+  await expect(footer.getByRole("button", { name: "Recibir novedades" })).toBeVisible();
+  await expect(footer.getByRole("link", { name: "Recibir novedades" })).toHaveCount(0);
+  await expect(footer.getByRole("button", { name: "Preferencias de cookies" })).toBeVisible();
+  await expect(footer.locator(".footer-bottom > span")).toHaveText([
+    "© Ruth Arias · Emotia®",
+    "Psicoterapia individual online · Argentina",
+  ]);
+  await expect(page.locator("a[href*='rutharias.emotia.ar']")).toHaveCount(0);
+});
+
+test("newsletter dialog opens from the footer, closes on Escape and returns focus", async ({
+  page,
+}) => {
+  await page.goto("/", { waitUntil: "domcontentloaded" });
+  await dismissCookieNotice(page);
+  const trigger = page.getByRole("button", { name: "Recibir novedades" });
+  await expect(page.getByRole("dialog")).toBeHidden();
+
+  const dialog = await openNewsletterDialog(page);
+  await expect(dialog).toContainText("Recibí novedades de Emotia");
+
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toBeHidden();
+  await expect(trigger).toBeFocused();
+
+  await trigger.click();
+  await expect(page.getByRole("dialog")).toBeVisible();
+  await page.getByRole("dialog").getByRole("button", { name: "Cerrar" }).click();
+  await expect(page.getByRole("dialog")).toBeHidden();
+  await expect(trigger).toBeFocused();
+});
+
 test("mobile menu opens with the keyboard, closes on Escape and on choosing a link", async ({
   page,
 }) => {
@@ -240,15 +418,16 @@ test("test and aula render and are indexable", async ({ page }) => {
 
 test("newsletter keeps subscribe unavailable until the address is valid", async ({ page }) => {
   await page.goto("/", { waitUntil: "domcontentloaded" });
-  await expect(page.locator("#emotia-newsletter")).toHaveAttribute("data-hydrated", "true");
-  const email = page.getByLabel("Tu correo electrónico");
-  const submit = page.getByRole("button", { name: "Suscribirme" });
+  await dismissCookieNotice(page);
+  const dialog = await openNewsletterDialog(page);
+  const email = dialog.getByLabel("Tu correo electrónico");
+  const submit = dialog.getByRole("button", { name: "Suscribirme" });
 
   await expect(submit).toBeDisabled();
   await email.fill("no-es-un-correo");
   await expect(submit).toBeDisabled();
   await email.press("Enter");
-  await expect(page.getByRole("status")).toHaveText("");
+  await expect(dialog.getByRole("status")).toHaveText("");
 
   await email.fill("persona@correo.com");
   await expect(submit).toBeEnabled();
@@ -283,10 +462,11 @@ test("home exposes the web and mobile app icons", async ({ page }) => {
 
 test("newsletter explains a missing consent next to the checkbox", async ({ page }) => {
   await page.goto("/", { waitUntil: "domcontentloaded" });
+  await dismissCookieNotice(page);
+  await openNewsletterDialog(page);
   const form = page.locator("#emotia-newsletter");
-  await expect(form).toHaveAttribute("data-hydrated", "true");
-  await page.getByLabel("Tu correo electrónico").fill("persona@correo.com");
-  await page.getByRole("button", { name: "Suscribirme" }).click();
+  await form.getByLabel("Tu correo electrónico").fill("persona@correo.com");
+  await form.getByRole("button", { name: "Suscribirme" }).click();
 
   const consent = form.getByRole("checkbox", { name: /Quiero recibir novedades de Emotia por email/ });
   const alert = form.getByRole("alert");

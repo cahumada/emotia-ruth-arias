@@ -6,18 +6,17 @@ export const homeChrome = {
   menuClose: "Cerrar ×",
   navLabel: "Navegación principal",
   book: "Ver disponibilidad",
-  name: "Ruth Arias",
-  brand: "· Emotia®",
-  socialLabel: "Redes sociales de Ruth Arias",
+} as const;
+
+export const homeFooter = {
+  roleLine: "Psicóloga clínica · MN 53986",
   instagram: "Instagram",
+  linkedin: "LinkedIn",
   tiktok: "TikTok",
   youtube: "YouTube",
-  linkedin: "LinkedIn",
-  instagramLabel: "Instagram de Ruth Arias",
-  tiktokLabel: "TikTok de Ruth Arias",
-  youtubeLabel: "YouTube de Ruth Arias",
-  linkedinLabel: "LinkedIn de Ruth Arias",
-  aboutLinkedinLabel: "Perfil profesional de Ruth Arias en LinkedIn",
+  news: "Recibir novedades",
+  copyright: "© Ruth Arias · Emotia®",
+  tagline: "Psicoterapia individual online · Argentina",
 } as const;
 
 export const homeNav = [
@@ -114,78 +113,133 @@ export const homeTestPromo = {
   note: "Sin registro obligatorio · Devolución orientativa. No es una evaluación diagnóstica.",
 } as const;
 
-export const homeResources = {
-  eyebrow: "Experiencias y recursos",
-  title: "Experiencias y recursos para seguir explorando tus vínculos",
+export const homeReflections = {
+  eyebrow: "Reflexiones",
+  title: "Los vínculos, de cerca.",
   intro:
-    "Además de mi trabajo clínico, desarrollo propuestas psicoeducativas para acompañar la reflexión y el aprendizaje personal.",
-  classEyebrow: "Clase grabada",
-  classTitle: "La misma pelea, otra vez",
-  classIntro: "Una clase grabada para mirar de otra manera esas discusiones que parecen repetirse.",
-  classParagraphs: [
-    "A veces, cuanto más intenta acercarse una persona, más se aleja la otra. Y cuanto mayor es la distancia, más intensa puede volverse la búsqueda de cercanía.",
-    "En esta clase exploramos esa dinámica desde el apego adulto, las emociones y las necesidades que pueden aparecer detrás de las discusiones.",
-    "Incluye ejercicios de reflexión para que puedas observar estas interacciones a tu ritmo.",
-    "Podés hacerla individualmente. No necesitás participar con tu pareja.",
-  ],
+    "Un espacio para pensar las emociones, las relaciones y esas experiencias cotidianas que a veces nos cuesta comprender.",
+  classEyebrow: "Clase grabada · Vínculos",
+  classTitle: "La misma pelea otra vez",
+  classBody:
+    "A veces la discusión cambia de tema, pero volvemos al mismo lugar. ¿Qué sucede entre nosotros cuando intentamos acercarnos y terminamos sintiéndonos más lejos?",
   classCta: "Conocer la clase",
-  classDisclaimer: "La clase es un recurso psicoeducativo y no reemplaza la psicoterapia.",
-  classAlt: "Presentación visual de la clase La misma pelea, otra vez",
-  publicationsTitle: "Libros y publicaciones",
-  publicationsIntro: "Lecturas para continuar la reflexión.",
-  ebookTitle: "Entre la cercanía y la distancia",
-  ebookBody:
-    "Un ebook para seguir profundizando en la comprensión de las dinámicas vinculares y el apego adulto.",
-  ebookCta: "Conocer el ebook ↗",
-  ebookAlt: "Portada de Entre la cercanía y la distancia",
-  journalTitle: "Hago Terapia",
-  journalBody: "Un diario de trabajo personal con espacios de escritura y reflexión.",
-  journalPending: "Conocer la publicación · Enlace a confirmar",
-  journalAlt: "Portada de Hago Terapia",
+  classAlt: "Una pareja sentada en silencio, mirando en direcciones opuestas",
+  articleEyebrow: "Para leer",
+  articleTitle: "Cuando entender no alcanza",
+  articleBody:
+    "Reconocer un patrón es importante, pero no siempre modifica lo que sentimos cuando ese patrón vuelve a aparecer.",
+  articleSummary: "Leer reflexión",
+  articleDetail:
+    "Podés comprender por qué te alejás cuando algo te duele o por qué necesitás acercarte cuando sentís incertidumbre. Sin embargo, en el momento en que el vínculo se vuelve inseguro, esas respuestas pueden aparecer antes de que logres elegir cómo actuar. Más que exigirte reaccionar distinto, quizás sea necesario acercarte a lo que esa respuesta intenta proteger. Comprenderlo desde tu propia experiencia puede abrir la posibilidad de relacionarte de otra manera.",
+} as const;
+
+export const homeResources = {
+  eyebrow: "Libros y publicaciones",
+  title: "Otras formas de acompañar.",
+  intro:
+    "Lecturas y herramientas psicoeducativas para seguir explorando las emociones, los vínculos y la historia personal.",
+  editorialCta: "Explorar Emotia Editorial",
+  items: [
+    {
+      eyebrow: "Ebook · Vínculos",
+      title: "Entre la cercanía y la distancia",
+      body: "Una lectura sobre el apego adulto y las dinámicas que se repiten en las relaciones.",
+      cta: "Conocer el ebook",
+      alt: "Mockup del ebook Entre la cercanía y la distancia",
+    },
+    {
+      eyebrow: "Guía digital · Crianza",
+      title: "Cuidar lo que también necesitaste",
+      body: "Una invitación a explorar la propia historia emocional al acompañar a los hijos.",
+      cta: "Conocer la guía",
+      alt: "Mockup de la guía Cuidar lo que también necesitaste",
+    },
+    {
+      eyebrow: "Libro físico · Diario",
+      title: "Hago Terapia",
+      body: "Un diario de trabajo personal para escribir, reflexionar y registrar el proceso terapéutico.",
+      cta: "Conocer el libro",
+      alt: "Mockup del diario Hago Terapia",
+    },
+  ],
 } as const;
 
 export const homeAbout = {
   eyebrow: "Sobre mí",
-  title: "Soy Ruth Arias, psicóloga clínica.",
+  titleLead: "Soy Ruth Arias.",
+  titleRest: "Psicóloga clínica con perspectiva vincular.",
   paragraphs: [
-    "Acompaño a personas adultas en procesos de psicoterapia individual online, desde una perspectiva emocional, vincular y experiencial.",
-    "Mi trabajo integra el apego adulto y la Terapia Individual Focalizada en las Emociones (EFIT).",
-    "Me interesa ofrecer un espacio donde cada persona pueda acercarse a su experiencia emocional con respeto, explorar aquello que le resulta difícil y trabajar sobre lo que hoy necesita.",
-    "Además de mi práctica clínica, desarrollo recursos psicoeducativos y publicaciones que invitan a seguir explorando las emociones y los vínculos.",
+    "Me recibí de psicóloga en la Universidad de Buenos Aires. A lo largo de mi recorrido profesional fui profundizando en las experiencias emocionales y en el lugar que tienen los vínculos significativos en la forma en que nos relacionamos con nosotros mismos y con los demás.",
+    "Además de mi práctica clínica, soy autora y desarrollo recursos y proyectos que acercan el conocimiento psicológico a la vida cotidiana.",
   ],
-  imageAlt: "Retrato cercano de Ruth Arias",
+  credentialsLabel: "Formación profesional",
+  credentials: [
+    "Licenciatura en Psicología · UBA",
+    "Máster en Psicología Clínica y Salud Mental",
+    "Formación en Terapia Focalizada en la Emoción · EFIT",
+    "Diplomatura en Apego Adulto",
+    "Diplomatura en Teoría Polivagal",
+    "Formación en Sexología Clínica",
+  ],
+  linkedin: "Ver perfil profesional en LinkedIn",
+  imageAlt: "Ruth Arias en su espacio de trabajo con una tablet",
+} as const;
+
+export const homeProjects = {
+  eyebrow: "Mis proyectos",
+  title: "La psicología, más allá del consultorio.",
+  intro:
+    "Desarrollo iniciativas que reúnen mi experiencia clínica, la creación de recursos y la tecnología aplicada al trabajo en salud mental.",
+  appAlt: "Isotipo original de Emotia: globo de diálogo",
+  appEyebrow: "Gestión de consultorio",
+  appTitle: "Emotia App",
+  appBody:
+    "Una plataforma de gestión de consultorio para profesionales de la salud, creada desde la experiencia clínica.",
+  appCta: "Conocer Emotia App",
+  tramaEyebrow: "Reflexión clínica",
+  tramaTitle: "La trama del encuadre",
+  tramaBody:
+    "Un espacio de reflexión clínica para profesionales de la psicología que transitan sus primeros años de práctica independiente.",
+  hagoEyebrow: "Escritura terapéutica",
+  hagoTitle: "Hago Terapia digital",
+  hagoBody:
+    "Un espacio para acompañar el trabajo personal y la escritura entre sesiones de psicoterapia.",
 } as const;
 
 export const homeFaq = {
   eyebrow: "Antes de comenzar",
-  title: "Preguntas frecuentes",
+  title: "Preguntas frecuentes.",
+  intro: "Algunas respuestas sobre el espacio terapéutico.",
   items: [
     {
       question: "¿Tengo que estar atravesando un problema de pareja para consultar?",
       answer:
-        "No. En psicoterapia individual podemos trabajar sobre distintas experiencias emocionales, dificultades personales y situaciones que aparecen en tus vínculos. Esto incluye relaciones de pareja, familiares, amistades y también la relación con vos misma.",
+        "No. Trabajo con personas adultas y distintas experiencias emocionales. Los vínculos forman parte de la mirada clínica, pero no es necesario que la consulta se centre en la pareja.",
     },
     {
-      question: "¿Necesito saber exactamente qué me pasa para empezar terapia?",
+      question: "¿Necesito saber exactamente qué me pasa?",
       answer:
-        "No. A veces hay algo que nos preocupa y podemos identificarlo con claridad. Otras veces sentimos malestar, confusión o notamos que ciertas situaciones se repiten sin entender bien qué sucede. Podemos comenzar a explorar eso en el proceso terapéutico.",
+        "No. A veces, parte del trabajo terapéutico consiste precisamente en poner en palabras lo que resulta difícil de comprender o expresar.",
     },
     {
-      question: "¿Cómo es el trabajo en psicoterapia individual?",
+      question: "¿Cómo es la primera sesión?",
       answer:
-        "Es un proceso que parte de tu experiencia y de aquello que hoy necesitás trabajar. Desde un enfoque emocional y experiencial, podemos explorar lo que sentís, cómo vivís determinadas situaciones y qué aparece en el espacio terapéutico. No se trata solamente de analizar lo que te pasa.",
+        "Es un primer encuentro para conocer qué te trae al espacio, escuchar tus necesidades y conversar sobre la modalidad de trabajo y el encuadre.",
     },
     {
-      question: "¿Necesito hacer el test o la clase antes de reservar una consulta?",
+      question: "¿Realizás terapia de pareja?",
       answer:
-        "No. Podés comenzar un proceso de psicoterapia individual directamente. El test y la clase son recursos psicoeducativos independientes, que podés explorar si te interesan.",
+        "No. Mi práctica está orientada a la psicoterapia individual de personas adultas. Podemos explorar tus experiencias de pareja y otros vínculos significativos en ese contexto.",
+    },
+    {
+      question: "¿Cómo puedo reservar una sesión?",
+      answer:
+        "Podés consultar los turnos disponibles en mi agenda online y elegir el horario que mejor se adapte a vos.",
+    },
+    {
+      question: "¿Necesito hacer el test o adquirir algún recurso antes de empezar?",
+      answer:
+        "No. Los recursos son propuestas psicoeducativas independientes de la psicoterapia. Podés reservar directamente una consulta.",
     },
   ],
-} as const;
-
-export const homeClosing = {
-  eyebrow: "Psicoterapia individual · Online",
-  title: "Si querés comenzar un espacio de terapia",
-  body: "Podés consultar los turnos disponibles y reservar directamente desde mi agenda.",
-  book: "Ver agenda y reservar",
 } as const;

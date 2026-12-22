@@ -6,6 +6,7 @@ export const newsletterMessages = {
   emailLabel: "Tu correo electrónico",
   emailPlaceholder: "nombre@correo.com",
   submit: "Suscribirme",
+  close: "Cerrar ×",
   consent: "Quiero recibir novedades de Emotia por email. Puedo dejar de recibirlas cuando quiera.",
   info: "Al enviar, tu correo se usa para avisarnos y para confirmarte. Este sitio no lo guarda.",
   invalidEmail: "Revisá el correo electrónico ingresado.",
