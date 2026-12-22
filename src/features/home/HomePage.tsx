@@ -6,10 +6,11 @@ import { SiteFooter } from "@/features/home/SiteFooter";
 import { SiteHeader } from "@/features/home/SiteHeader";
 import { homeChrome } from "@/features/home/messages";
 import { homeIds } from "@/features/home/home-ids";
+import { dmSans } from "@/lib/fonts";
 
 export function HomePage() {
   return (
-    <div className="home">
+    <div className={`home ${dmSans.variable}`}>
       <a className="skip" href={`#${homeIds.main}`}>
         {homeChrome.skip}
       </a>
