@@ -162,9 +162,13 @@ Conteo real: 0.
 - [x] T4 (CA-06, CA-07, CA-08): Rediseño visual de `/test` sin cambiar la puntuación ni las devoluciones, con e2e del recorrido completo.
   - Evidence: RED Playwright `e2e/test-flow.spec.ts`: no encuentra el enlace del logo «Ir al sitio de Ruth Arias»; GREEN: 5 passed (las cinco devoluciones A, B, C, D y M, «← Anterior» conserva la selección, teclado, copiado y fallo de copiado, «Volver a comenzar», enlaces a `/#test`, sin «Maqueta visual», 375 px sin desborde)
   - Evidence: Playwright completo (puerto 3100): 27 passed, 4 skipped; `pnpm lint` sin errores; `pnpm typecheck` sin errores; `pnpm test` 60 en verde (`score-test.test.ts` sin cambios); `pnpm build` correcto
-  - Evidence: capturas de la app y del mockup de la portada, el cuestionario y la devolución en 1280 y 375 px, con los estilos calculados iguales; las preguntas de `test-content.ts` coinciden con las del mockup. «Volver a comenzar» mantiene el comportamiento actual (vuelve a la pregunta 1), no el de la maqueta
-- [ ] T5 (CA-01 a CA-09): Verificación completa de la rama y comparación visual en 1280 y 375 px de la home y de `/test` contra el mockup.
+  - Evidence: capturas de la app y del mockup de la portada, el cuestionario y la devolución en 1280 y 375 px, con los estilos calculados iguales; las preguntas de `test-content.ts` coinciden con las del mockup. «Volver a comenzar» mantiene el comportamiento actual (vuelve a la pregunta 1), no el de la maqueta (commit 463bdb4)
+- [x] T5 (CA-01, CA-02, CA-03, CA-04, CA-05, CA-06, CA-07, CA-08, CA-09): Verificación completa de la rama y comparación visual en 1280 y 375 px de la home y de `/test` contra el mockup.
+  - Evidence: tarea de verificación, sin cambios de código (sin RED). Corrida propia en la sesión principal: `pnpm lint` sin errores (se borraron dos scripts descartables de `.dw-told-ai/tmp/` que lint incluía); `pnpm typecheck` sin errores; `pnpm test` 18 archivos y 60 pruebas en verde; `pnpm build` correcto
+  - Evidence: Playwright completo (puerto 3100): 27 passed, 4 skipped. Los 4 skipped son esperados: necesitan `NEXT_PUBLIC_GA_ID`/`E2E_GA_ID`. Una corrida anterior inmediata reportó 23 passed sin mostrar fallos: puede haber inestabilidad, a observar en CI
+  - Evidence: dw-implement: capturas de página completa de la app y del mockup (home, portada, cuestionario y devolución de `/test`, en 1280 y 375 px) con el orden, los textos y los colores iguales y desborde 0 en las 16 vistas; teclado (salto al contenido, menú, FAQ, «Leer reflexión», diálogo) correcto; CA-09 verificado (`es-AR`, título, descripción, `index, follow`; `/aula` y `/no-somos-islas` sin DM Sans); sin claves, imágenes ni enlaces muertos; README sin referencias viejas
+  - Evidence: observaciones fuera de alcance: README no lista `/no-somos-islas` (preexistente); `home.css` conserva las reglas `.closing` que trae el CSS del mockup
 
 ## Progreso
 
-Plan aprobado. T1 a T4 terminadas. Próximo paso: T5.
+Plan aprobado. T1 a T5 terminadas. Próximo paso: DW Review y cierre.
