@@ -1,3 +1,7 @@
+export type TestOfferParagraph =
+  | { readonly text: string }
+  | { readonly lead: string; readonly highlight: string; readonly rest: string };
+
 export const testChrome = {
   siteHref: "/#test",
   brandLabel: "Ir al sitio de Ruth Arias",
@@ -37,11 +41,21 @@ export const testChrome = {
   offerEyebrow: "Para seguir profundizando",
   offerTitle: "Reconocer tu reacción es un comienzo. ¿Pero qué pasa después?",
   offerParagraphs: [
-    "En una discusión no solamente importa lo que hacemos individualmente. También influye cómo interpreta y responde la otra persona, y qué sucede cuando esas reacciones empiezan a enlazarse.",
-    "Por eso, a veces cambiamos de tema, intentamos explicarnos mejor o prometemos no volver a discutir, pero terminamos encontrándonos con una secuencia muy parecida.",
-    "En la clase La misma pelea, otra vez, te propongo mirar una discusión concreta desde otra perspectiva.",
-    "A través de una explicación psicoeducativa y un ejercicio guiado, vas a poder explorar qué desencadena el intercambio, qué emociones aparecen y cómo algunas respuestas pueden contribuir a que una situación se repita.",
-  ],
+    {
+      text: "En una discusión no solamente importa lo que hacemos individualmente. También influye cómo interpreta y responde la otra persona, y qué sucede cuando esas reacciones empiezan a enlazarse.",
+    },
+    {
+      text: "Por eso, a veces cambiamos de tema, intentamos explicarnos mejor o prometemos no volver a discutir, pero terminamos encontrándonos con una secuencia muy parecida.",
+    },
+    {
+      lead: "En la clase ",
+      highlight: "La misma pelea, otra vez",
+      rest: ", te propongo mirar una discusión concreta desde otra perspectiva.",
+    },
+    {
+      text: "A través de una explicación psicoeducativa y un ejercicio guiado, vas a poder explorar qué desencadena el intercambio, qué emociones aparecen y cómo algunas respuestas pueden contribuir a que una situación se repita.",
+    },
+  ] as const satisfies readonly TestOfferParagraph[],
   deeperAlt: "Una pareja tras un desacuerdo",
   classCta: "Conocé la clase →",
   restart: "Volver a comenzar",

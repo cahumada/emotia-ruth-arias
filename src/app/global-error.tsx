@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { errorBoundaryMessages } from "@/lib/error-messages";
 import { reportUnexpectedError } from "@/lib/report-unexpected-error";
 import { siteConfig } from "@/lib/site-config";
 
@@ -22,10 +23,10 @@ export default function GlobalError({
     <html lang={siteConfig.locale}>
       <body>
         <main>
-          <h1>Algo salió mal</h1>
-          <p>No pudimos mostrar esta página.</p>
+          <h1>{errorBoundaryMessages.title}</h1>
+          <p>{errorBoundaryMessages.description}</p>
           <button type="button" onClick={() => retry()}>
-            Volvé a intentar
+            {errorBoundaryMessages.retry}
           </button>
         </main>
       </body>

@@ -267,13 +267,14 @@ export function TestExperience() {
                 <div className="eyebrow">{testChrome.offerEyebrow}</div>
                 <h3>{testChrome.offerTitle}</h3>
                 {testChrome.offerParagraphs.map((paragraph) =>
-                  paragraph.startsWith("En la clase") ? (
-                    <p key={paragraph}>
-                      En la clase <strong>La misma pelea, otra vez</strong>, te propongo mirar una
-                      discusión concreta desde otra perspectiva.
+                  "highlight" in paragraph ? (
+                    <p key={paragraph.lead}>
+                      {paragraph.lead}
+                      <strong>{paragraph.highlight}</strong>
+                      {paragraph.rest}
                     </p>
                   ) : (
-                    <p key={paragraph}>{paragraph}</p>
+                    <p key={paragraph.text}>{paragraph.text}</p>
                   ),
                 )}
               </div>

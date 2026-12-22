@@ -46,8 +46,9 @@ export function AulaPage() {
               <small>{aulaChrome.playerNote}</small>
             </div>
             <p className="videotext">
-              Las tres pausas reflexivas ya están integradas en tu video. Cuando llegue cada una,
-              podés escribir en <b>Mis notas</b> o trabajar en el cuadernillo descargable.
+              {aulaChrome.videoText.lead}
+              <b>{aulaChrome.videoText.highlight}</b>
+              {aulaChrome.videoText.rest}
             </p>
             <div className="timeline">
               <h3>{aulaChrome.timelineTitle}</h3>
